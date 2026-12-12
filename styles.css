@@ -1632,3 +1632,86 @@ section {
     background: #fff;
   }
 }
+
+/* --- vinyl ------------------------------------------------ */
+
+.vinyl-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--bg-surface), var(--accent-soft));
+  box-shadow: var(--shadow-md);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.vinyl-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.vinyl-disc {
+  flex: none;
+  position: relative;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 34%, rgba(255, 255, 255, 0.05) 35% 36%, transparent 37% 46%,
+      rgba(255, 255, 255, 0.05) 47% 48%, transparent 49% 58%, rgba(255, 255, 255, 0.05) 59% 60%, transparent 61%),
+    conic-gradient(from 30deg, #16181b, #2b2f34 12%, #16181b 25%, #2b2f34 37%, #16181b 50%,
+      #2b2f34 62%, #16181b 75%, #2b2f34 87%, #16181b);
+  box-shadow: var(--shadow-lg);
+}
+
+.vinyl-card:hover .vinyl-disc {
+  animation: vinyl-spin 1.8s linear infinite;
+}
+
+.vinyl-label {
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1d21 0 7%, var(--accent-bright) 8% 100%);
+}
+
+.vinyl-copy .section-title {
+  margin-bottom: var(--space-sm);
+}
+
+.vinyl-copy p:not(.section-label) {
+  max-width: 52ch;
+  margin-bottom: var(--space-lg);
+  color: var(--text-secondary);
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-card:hover .vinyl-disc {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .vinyl-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .vinyl-disc {
+    width: 8rem;
+  }
+}
