@@ -593,6 +593,10 @@ section {
   max-width: 720px;
 }
 
+.quote-card + .quote-card {
+  margin-top: var(--space-lg);
+}
+
 .quote-card::before {
   content: "";
   position: absolute;
