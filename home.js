@@ -56,8 +56,6 @@ const HEROES = [];
 /* Radio: a mid-century table radio. AM is the day job, FM is things I make for fun. */
 HEROES.push({
   key:"radio", name:"Table radio", blurb:"AM for the day job, FM for fun",
-  head:["The day job on AM.","Things I make for fun on FM."],
-  day:"AM", fun:"FM",
   hint:"Drag the dial or turn the knob. Arrow keys step, Page Up and Down seek. Static plays between stations.",
   idle:"· · · static · · ·",
   css:`
@@ -152,8 +150,6 @@ HEROES.push({
 /* Hold the groove: a practice pad and a click. The click is the day job; every hit in the pocket lands a fill, one per app made for fun. */
 HEROES.push({
   key:"groove", name:"Hold the groove", blurb:"Tap along with the click",
-  head:["The day job keeps time.","Things I make for fun are the fills."],
-  day:"The click", fun:"The fills",
   hint:"Press Start, let the four-click count-in go by, then hit the pad on every click. Space or Enter hits it from the keyboard. A hit within 25 ms lands a fill.",
   idle:"Press Start and play along", idleLine:"Sixteen beats after a four-click count-in",
   css:`
@@ -233,7 +229,7 @@ HEROES.push({
     el.innerHTML=`<div class="gv">
       <div class="padwrap"><button class="pad" aria-label="Practice pad. Hit it on each click."><span class="bevel"></span><span class="stamp t">Gum rubber · 12 in</span><span class="gum"><span class="wear"></span></span><span class="stamp">Practice</span></button></div>
       <div class="metro">
-        <button class="mlabel" aria-label="The click, steady like the day job. Show the day job.">The click <span>· steady, like the day job</span></button>
+        <button class="mlabel" aria-label="Metronome. Show my current job.">Metronome <span>· the day job</span></button>
         <div class="mrow">
           <button class="bpmbox" aria-label="Tempo. Show the day job."><b class="bpm">96</b><small>BPM</small></button>
           <button class="stp" data-d="-4" aria-label="Slower">−</button><button class="stp" data-d="4" aria-label="Faster">+</button>
@@ -370,8 +366,6 @@ HEROES.push({
 /* Road case: a touring flight case. Stickers on the lid are the fun apps; the day job is packed in foam inside. */
 HEROES.push({
   key:"case", name:"Road case", blurb:"Latches, foam and stickers",
-  head:["The day job travels in foam.","Things I make for fun are the stickers on the lid."],
-  day:"Packed in foam", fun:"Stickers on the lid",
   hint:"Tap a sticker to peel it up. Flip both latches to open the case; the day job is packed inside.",
   idle:"Eighteen stickers, years of use", idleLine:"Flip both latches to see what's packed inside",
   css:`
@@ -502,7 +496,7 @@ HEROES.push({
     const rc=q(".rc");let tm=null;
     const anim=()=>{rc.classList.remove("anim");void rc.offsetWidth;rc.classList.add("anim");clearTimeout(tm);tm=setTimeout(()=>rc.classList.remove("anim"),700)};
     qa(".st").forEach(b=>b.onclick=()=>{qa(".st.lift").forEach(x=>x!==b&&x.classList.remove("lift"));b.classList.add("lift");
-      const i=+b.dataset.i;readout.item("fun",i,"Sticker on the lid · For fun");snd.tone(1200+i*40,.06,"triangle",undefined,.08)});
+      const i=+b.dataset.i;readout.item("fun",i,"Side project");snd.tone(1200+i*40,.06,"triangle",undefined,.08)});
     const latches=qa(".latch");
     const setLatch=(b,open)=>{b.setAttribute("aria-pressed",open);b.setAttribute("aria-label",`${b.classList.contains("l")?"Left":"Right"} latch, ${open?"open. Flip it closed":"closed. Flip it open"}`)};
     const setOpen=open=>{rc.classList.toggle("open",open);anim();
@@ -515,7 +509,7 @@ HEROES.push({
       else if(!all)readout.clear(o?"One latch open":"Latched",o?"Flip the other one to open the case":"Flip both latches to open the case","Road case")});
     q(".close").onclick=()=>setOpen(false);
     qa(".cut").forEach(c=>c.onclick=()=>{qa(".cut").forEach(x=>x.removeAttribute("aria-current"));c.setAttribute("aria-current","true");
-      const i=+c.dataset.w;readout.item("work",i,`Packed in foam · ${WORK[i].short}`);snd.tom(140+i*25)});
+      const i=+c.dataset.w;readout.item("work",i,"Day job");snd.tom(140+i*25)});
     return{destroy(){clearTimeout(tm)}};
   }
 });
@@ -600,9 +594,6 @@ HEROES.push({
     snd.staticLevel(0);
     activeKey = h.key;
     $(".cname").textContent = h.name;
-    $(".h1").innerHTML = `${esc(h.head[0])} <em>${esc(h.head[1])}</em>`;
-    $(".dayk").innerHTML = `${esc(h.day)} <span>The day job</span>`;
-    $(".funk").innerHTML = `${esc(h.fun)} <span>For fun</span>`;
     $(".hint").textContent = h.hint || "";
     const box = $(".herobox"); box.innerHTML = ""; box.className = "herobox h-" + h.key;
     readout.clear(h.idle || "Touch something above", h.idleLine || "", "Nothing selected");
@@ -612,19 +603,17 @@ HEROES.push({
   const cp = $(".cpanel"), cb = $(".cbtn");
   $(".cgrid").innerHTML =
     HEROES.map((h) => `<button type="button" data-k="${h.key}"><b>${esc(h.name)}</b><small>${esc(h.blurb)}</small></button>`).join("") +
-    `<button type="button" class="dashed" data-shuffle><b>Shuffle</b><small>A different one each visit</small></button>` +
-    `<button type="button" class="dashed" data-classic><b>Original design</b><small>The home page before the redesign</small></button>`;
+    `<button type="button" data-classic><b>Floating cards</b><small>The original design: soft glow, floating cards</small></button>` +
+    `<button type="button" class="dashed" data-shuffle><b>Shuffle</b><small>A different one each visit</small></button>`;
   const closePanel = () => { cp.hidden = true; cb.setAttribute("aria-expanded", "false"); };
   cb.onclick = () => { const o = cp.hidden; cp.hidden = !o; cb.setAttribute("aria-expanded", o); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cp.hidden) { closePanel(); cb.focus(); } });
   $(".cgrid").onclick = (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.classic !== undefined) { remember("classic"); location.href = "classic.html"; return; }
+    if (b.dataset.classic !== undefined) { remember("cards"); location.href = "classic.html"; return; }
     if (b.dataset.k) { remember(b.dataset.k); show(b.dataset.k); }
-    else { remember(null); const pool = HEROES.filter((h) => h.key !== activeKey); show(pool[Math.floor(Math.random() * pool.length)].key); }
+    else { remember(null); const pool = [...HEROES.map((h) => h.key), "cards"].filter((k) => k !== activeKey), k = pool[Math.floor(Math.random() * pool.length)]; if (k === "cards") { location.href = "classic.html"; return; } show(k); }
     closePanel();
   };
-  let pref = null;
-  try { pref = localStorage.getItem("nc-home"); } catch (e) {}
-  show(HEROES.some((h) => h.key === pref) ? pref : HEROES[Math.floor(Math.random() * HEROES.length)].key);
+  show(HEROES.some((h) => h.key === window.ncHome) ? window.ncHome : HEROES[Math.floor(Math.random() * HEROES.length)].key);
 })();
