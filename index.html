@@ -2,11 +2,24 @@
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Nathan Coleman | Principal Engineer</title>
+    <script>
+      /* Home page choice: ?home=<key|random|classic> sets it; "classic" sends visitors to the original design. */
+      (function () {
+        var key = "nc-home", pref = null;
+        try {
+          var q = new URLSearchParams(location.search).get("home");
+          if (q === "random") localStorage.removeItem(key);
+          else if (q) localStorage.setItem(key, q);
+          pref = localStorage.getItem(key);
+        } catch (e) {}
+        if (pref === "classic") location.replace("classic.html");
+      })();
+    </script>
     <meta
       name="description"
-      content="Principal engineer in New York working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva."
+      content="Principal engineer in New York working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva. Plus the apps I make for fun."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nathancoleman.dev/" />
@@ -16,7 +29,7 @@
     <meta property="og:title" content="Nathan Coleman | Principal Engineer" />
     <meta
       property="og:description"
-      content="Principal engineer in New York building distributed systems and developer platforms."
+      content="Principal engineer in New York. The day job, and the things I make for fun."
     />
     <meta property="og:url" content="https://nathancoleman.dev/" />
     <meta name="twitter:card" content="summary" />
@@ -24,10 +37,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -54,686 +67,368 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Ambient background -->
-    <div class="bg-ambient" aria-hidden="true">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-
-    <header class="site-header">
-      <nav class="nav-inner" aria-label="Primary">
-        <a href="index.html" class="nav-logo">
-          <img
-            class="logo-img"
-            src="images/nathan.png"
-            alt="Nathan Coleman"
-            width="32"
-            height="32"
-          />
-          <span>Nathan Coleman</span>
-        </a>
-        <div class="nav-links">
-          <div class="nav-pages" id="nav-menu">
-            <a href="index.html" class="nav-link active" aria-current="page">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="projects.html" class="nav-link">Projects</a>
-            <a href="writing.html" class="nav-link">Writing</a>
-            <a href="https://vinyl.nathancoleman.dev" class="nav-link">Vinyl</a>
-          </div>
-          <span class="nav-divider" aria-hidden="true"></span>
-          <a
-            href="https://github.com/nathancoleman"
-            target="_blank"
-            rel="noreferrer"
-            class="nav-link nav-link--icon"
-            aria-label="GitHub"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/nathandcoleman/"
-            target="_blank"
-            rel="noreferrer"
-            class="nav-link nav-link--icon"
-            aria-label="LinkedIn"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"
-              />
-            </svg>
-          </a>
-          <a
-            href="mailto:nathan.coleman@hey.com"
-            class="nav-link nav-link--icon"
-            aria-label="Email Nathan"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m2 7 10 6 10-6" />
-            </svg>
-          </a>
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-            aria-label="Open navigation menu"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
+    <header class="hdr">
+      <div class="wrap">
+        <a class="word" href="index.html"><b>Nathan</b> Coleman</a>
+        <div class="tools js-only">
+          <button class="pill cbtn" type="button" aria-expanded="false" aria-controls="concepts">
+            <span class="dot" aria-hidden="true"></span><span class="cname">Home</span> <span aria-hidden="true">▾</span>
+          </button>
+          <button class="pill sbtn" type="button" aria-pressed="true">
+            <span class="dot" aria-hidden="true"></span>Sound
           </button>
         </div>
-      </nav>
+        <nav aria-label="Primary">
+          <a href="#day">Day job</a>
+          <a href="#fun">For fun</a>
+          <a href="about.html">About</a>
+          <a href="writing.html">Writing</a>
+          <a href="https://vinyl.nathancoleman.dev">Vinyl ↗</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="cpanel" id="concepts" hidden>
+        <div class="wrap">
+          <p class="cpanel-head"><span>Pick a home page</span><span>Each visit shows one at random</span></p>
+          <div class="cgrid"></div>
+        </div>
+      </div>
     </header>
 
-    <main id="main" class="page-shell">
-      <!-- ================= HERO ================= -->
-      <section class="hero">
-        <div class="hero-content">
-          <div class="hero-badge entrance">
-            <span class="status-dot" aria-hidden="true"></span>
-            Principal Engineer at Land id
-          </div>
-          <h1 class="hero-title entrance entrance-d1">
-            Hey, I'm <span class="hero-name">Nathan</span>.
-          </h1>
-          <p class="hero-subtitle entrance entrance-d2">
-            Principal engineer in New York. I build distributed systems and the
-            platforms teams run them on — today auth, APIs, and infrastructure at
-            Land id, before that an enterprise AI platform and a knowledge graph for
-            hybrid cloud at HashiCorp. On the side I founded Music League and
-            co-founded Mixtape Hero.
-          </p>
-          <div class="hero-actions entrance entrance-d3">
-            <a href="projects.html" class="btn btn-primary">
-              View my work
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-            <a href="mailto:nathan.coleman@hey.com" class="btn btn-secondary">Get in touch</a>
-          </div>
-        </div>
-
-        <div class="hero-visual entrance entrance-d4" aria-hidden="true">
-          <div class="hero-card-stack">
-            <div class="floating-card card-1">
-              <div class="card-icon">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="2.5" />
-                  <circle cx="4" cy="5" r="2" />
-                  <circle cx="20" cy="5" r="2" />
-                  <circle cx="4" cy="19" r="2" />
-                  <circle cx="20" cy="19" r="2" />
-                  <path d="m6 6.4 4 4M18 6.4l-4 4M6 17.6l4-4M18 17.6l-4-4" />
-                </svg>
-              </div>
-              <span>Distributed Systems</span>
-            </div>
-            <div class="floating-card card-2">
-              <div class="card-icon">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="3" width="8" height="8" rx="1.5" />
-                  <rect x="13" y="3" width="8" height="8" rx="1.5" />
-                  <rect x="3" y="13" width="8" height="8" rx="1.5" />
-                  <rect x="13" y="13" width="8" height="8" rx="1.5" />
-                </svg>
-              </div>
-              <span>Platform Engineering</span>
-            </div>
-            <div class="floating-card card-3">
-              <div class="card-icon">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="4" y="11" width="16" height="9" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-              </div>
-              <span>Security &amp; Trust</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= ABOUT ================= -->
-      <section class="reveal" aria-labelledby="about-heading">
-        <div class="section-header">
-          <p class="section-label">About</p>
-          <h2 class="section-title" id="about-heading">
-            Systems people can<br />actually trust.
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              I've spent a little over a decade on the unglamorous half of software:
-              consistency guarantees, encryption boundaries, control planes, and the
-              APIs other teams have to live with for years. The work I'm proudest of
-              tends to be invisible when it's going well.
-            </p>
-            <p>
-              I'm a principal engineer at <strong>Land id</strong>, working on auth,
-              APIs, and infrastructure. Before that I spent four years at
-              <strong>HashiCorp</strong> — leading discovery for an enterprise AI
-              platform, and before that <strong>Project Infragraph</strong>, a
-              real-time knowledge graph unifying resources, ownership, and policy
-              across hybrid cloud. I led that team through the acquisition by IBM.
-            </p>
-            <p>
-              Alongside all of that I ran <strong>Music League</strong> for nine years
-              as its sole engineer and operator, from zero to hundreds of thousands of
-              users across six continents. That's where I learned what on-call really
-              costs, and why I care so much about the boring parts.
-            </p>
-          </div>
-
-          <div class="skill-groups">
-            <div class="skill-group">
-              <h3>Platforms</h3>
-              <ul class="tag-list">
-                <li class="tag">Kubernetes</li>
-                <li class="tag">AWS</li>
-                <li class="tag">Google Cloud</li>
-                <li class="tag">Vault</li>
-                <li class="tag">Consul</li>
-              </ul>
-            </div>
-            <div class="skill-group">
-              <h3>Systems</h3>
-              <ul class="tag-list">
-                <li class="tag">Distributed consistency</li>
-                <li class="tag">Event-driven APIs</li>
-                <li class="tag">Knowledge graphs</li>
-                <li class="tag">Encryption &amp; KMS</li>
-                <li class="tag">Multi-tenancy</li>
-              </ul>
-            </div>
-            <div class="skill-group">
-              <h3>Practice</h3>
-              <ul class="tag-list">
-                <li class="tag">Technical leadership</li>
-                <li class="tag">Hiring &amp; team growth</li>
-                <li class="tag">API design</li>
-                <li class="tag">Operations &amp; on-call</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= QUOTE ================= -->
-      <section class="reveal" aria-label="What colleagues say">
-        <figure class="quote-card">
-          <blockquote>
-            &ldquo;You&rsquo;re great at explaining things to people and helping people
-            reach consensus. There&rsquo;s lots of times where I&rsquo;m thinking of
-            something and trying to explain it, and then you join the meeting and say
-            it in a different way that everyone understands.&rdquo;
-          </blockquote>
-          <figcaption class="quote-attrib">
-            <span class="who">John Maguire</span>
-            <span>&middot;</span>
-            <span>Colleague at HashiCorp</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <!-- ================= SELECTED WORK ================= -->
-      <section class="reveal" aria-labelledby="work-heading">
-        <div class="section-header">
-          <p class="section-label">Selected work</p>
-          <h2 class="section-title" id="work-heading">Things I've built.</h2>
-          <p class="section-intro">
-            A public API I'm working on now, two consumer products I founded, and
-            three pieces of enterprise infrastructure that large regulated customers
-            depend on.
+    <main id="main" class="page">
+      <div class="wrap" id="top">
+        <div class="intro">
+          <h1 class="h1">The day job, <em>and things I make for fun.</em></h1>
+          <p>
+            Principal engineer in New York, working on
+            <b>auth, APIs and infrastructure at Land id</b>. Most of my work is meant to go
+            unnoticed. My side projects go the other way: apps that look and feel like the
+            objects they're about.
           </p>
         </div>
-
-        <div class="work-grid">
-          <a class="work-card" href="projects.html#land-id-api">
-            <div class="project-mark">
-              <img src="images/land-id.svg" alt="Land id logo" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">Land id &middot; 2026 &ndash; present</p>
-            <h3>Land id API</h3>
-            <p>
-              Land id's public GraphQL API at developer.id.land. Built the GraphQL
-              facade, auth, rate limiting, and UI that let customers manage Property
-              Tours, Maps, and teams from their own applications.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Principal engineer</li>
-              <li class="tag">GraphQL</li>
-              <li class="tag">Auth</li>
-              <li class="tag">Rate limiting</li>
-            </ul>
-          </a>
-
-          <a class="work-card" href="projects.html#music-league">
-            <div class="project-mark">
-              <img src="images/music-league.png" alt="Music League app icon" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">2016 &ndash; 2025</p>
-            <h3>Music League</h3>
-            <p>
-              A social music game where friends submit songs to themed rounds, then
-              vote. Sole engineer and operator from zero to hundreds of thousands of
-              users across six continents.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Founder</li>
-              <li class="tag">PostgreSQL</li>
-              <li class="tag">Cloud-native</li>
-              <li class="tag">Consumer</li>
-            </ul>
-          </a>
-
-          <a class="work-card" href="projects.html#mixtape-hero">
-            <div class="project-mark">
-              <img src="images/mixtape-hero.png" alt="Mixtape Hero app icon" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">2025 &ndash; present</p>
-            <h3>Mixtape Hero</h3>
-            <p>
-              Music discovery through friends, not feeds. Swap tracks around a theme,
-              vote, then see who picked what — playing entirely through Spotify and
-              Apple Music.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Co-founder</li>
-              <li class="tag">PostgreSQL</li>
-              <li class="tag">Spotify API</li>
-              <li class="tag">Apple Music</li>
-            </ul>
-          </a>
-
-          <a class="work-card" href="projects.html#infragraph">
-            <div class="project-mark project-mark--pad">
-              <img src="images/hashicorp.png" alt="HashiCorp logo" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">HashiCorp &middot; 2024 &ndash; 2025</p>
-            <h3>Project Infragraph</h3>
-            <p>
-              A real-time knowledge graph unifying resources, ownership, and policy
-              across hybrid cloud into one queryable source of truth — the context
-              layer AI agents need before acting on production infrastructure.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Lead engineer and architect</li>
-              <li class="tag">Knowledge graph</li>
-              <li class="tag">Multi-tenancy</li>
-            </ul>
-          </a>
-
-          <a class="work-card" href="projects.html#byok">
-            <div class="project-mark">
-              <img src="images/workiva.png" alt="Workiva logo" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">Workiva &middot; 2019 &ndash; 2022</p>
-            <h3>Bring Your Own Key</h3>
-            <p>
-              Customer-managed encryption keys for a FedRAMP-authorized reporting
-              platform. Lead engineer and architect, working directly with security
-              teams at Fortune 100 companies and institutional banks.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Lead &amp; architect</li>
-              <li class="tag">Kubernetes CRDs</li>
-              <li class="tag">KMS</li>
-            </ul>
-          </a>
-
-          <a class="work-card" href="projects.html#blob-storage">
-            <div class="project-mark">
-              <img src="images/workiva.png" alt="Workiva logo" width="56" height="56" loading="lazy" />
-            </div>
-            <p class="project-kicker">Workiva &middot; 2017 &ndash; 2019</p>
-            <h3>Encrypted Blob Storage</h3>
-            <p>
-              The encrypted object storage layer underneath Workiva's document
-              platform, built for security and performance — and later extended to
-              become the foundation for Bring Your Own Key.
-            </p>
-            <ul class="tag-list">
-              <li class="tag tag-accent">Lead engineer</li>
-              <li class="tag">Encryption at rest</li>
-              <li class="tag">Storage</li>
-            </ul>
-          </a>
-        </div>
-      </section>
-
-      <!-- ================= VINYL ================= -->
-      <section class="reveal" aria-labelledby="vinyl-heading">
-        <a class="vinyl-card" href="https://vinyl.nathancoleman.dev">
-          <div class="vinyl-disc" aria-hidden="true">
-            <span class="vinyl-label"></span>
+        <div class="js-only">
+          <div class="herobox"></div>
+          <div class="readout" aria-live="polite">
+            <div class="ro-top"><span class="lamp" aria-hidden="true"></span><span class="ro-tag"></span></div>
+            <p class="ro-name"></p>
+            <p class="ro-line"></p>
+            <button class="ro-more" type="button">Read more ↓</button>
           </div>
-          <div class="vinyl-copy">
-            <p class="section-label">Off the clock</p>
-            <h2 class="section-title" id="vinyl-heading">Flip through my records.</h2>
-            <p>
-              Everything on my shelf, from Chicago X to colored-vinyl hardcore
-              represses: artist, year, label and pressing for each one. I catalogue
-              it with Vinyl Crate, an app I built that reads covers and spines from
-              a photo.
-            </p>
-            <span class="btn btn-primary">
-              Browse the crate
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </span>
-          </div>
-        </a>
-      </section>
-
-      <!-- ================= EXPERIENCE ================= -->
-      <section class="reveal" aria-labelledby="exp-heading">
-        <div class="section-header">
-          <p class="section-label">Experience</p>
-          <h2 class="section-title" id="exp-heading">Where I've been.</h2>
+          <p class="hint"></p>
         </div>
+      </div>
 
-        <div class="timeline">
-          <article class="timeline-org">
-            <div class="org-head">
-              <h3>
-                <a href="https://id.land" target="_blank" rel="noreferrer">Land id</a>
-              </h3>
-              <p class="org-meta">2026 &ndash; Present</p>
-              <p class="org-blurb">
-                Interactive property mapping for real estate, land, and conservation.
+      <!-- ================= THE DAY JOB ================= -->
+      <section class="sec" id="day" aria-labelledby="day-heading">
+        <div class="wrap">
+          <div class="shead">
+            <p class="kicker day dayk">The day job</p>
+            <div>
+              <h2 class="h2" id="day-heading">The day job</h2>
+              <p class="lede">
+                Distributed systems and the platforms teams run them on. A little over a decade
+                on the unglamorous half of software: consistency guarantees, encryption
+                boundaries, control planes, and the APIs other teams have to live with for
+                years. The work I'm proudest of tends to be invisible when it's going well.
               </p>
             </div>
-            <div class="role-list">
-              <div class="role current">
-                <div class="role-title">
-                  <h4>Principal Engineer</h4>
-                  <span class="role-years">2026 &ndash; Present</span>
-                </div>
-                <ul>
-                  <li>Working on auth, APIs, and infrastructure.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
+          </div>
 
-          <article class="timeline-org">
-            <div class="org-head">
-              <h3>
-                <a href="https://www.hashicorp.com/" target="_blank" rel="noreferrer"
-                  >HashiCorp</a
-                >
-              </h3>
-              <p class="org-meta">An IBM company &middot; 2022 &ndash; 2026</p>
-            </div>
-            <div class="role-list">
-              <div class="role">
-                <div class="role-title">
-                  <h4>Staff Engineer, Enterprise AI Platform</h4>
-                  <span class="role-years">2026</span>
-                </div>
-                <ul>
-                  <li>
-                    Led discovery and prototyping for a platform to let customers
-                    securely deploy and manage agentic workloads, as either a
-                    multi-tenant managed service or a single-tenant on-premise
-                    deployment.
-                  </li>
-                </ul>
-              </div>
-              <div class="role">
-                <div class="role-title">
-                  <h4>Lead Engineer and Architect, Project Infragraph</h4>
-                  <span class="role-years">2024 &ndash; 2025</span>
-                </div>
-                <ul>
-                  <li>
-                    Real-time infrastructure knowledge graph unifying resources,
-                    applications, ownership, and policy across hybrid cloud into a
-                    single queryable source of truth.
-                  </li>
-                </ul>
-              </div>
-              <div class="role">
-                <div class="role-title">
-                  <h4>Lead Engineer, Consul</h4>
-                  <span class="role-years">2023 &ndash; 2024</span>
-                </div>
-                <ul>
-                  <li>
-                    Partnered with Central Architecture on Consul's v2 resource model —
-                    a ground-up redesign migrating the core API from eventual to strong
-                    consistency. Grew the team by six engineers.
-                  </li>
-                </ul>
-              </div>
-              <div class="role">
-                <div class="role-title">
-                  <h4>Lead Engineer, Consul API Gateway</h4>
-                  <span class="role-years">2022 &ndash; 2023</span>
-                </div>
-                <ul>
-                  <li>
-                    Third engineer on the team, then its lead; grew it to seven.
-                    Contributed to the Kubernetes Gateway API specification and
-                    conformance tests.
-                  </li>
-                </ul>
+          <div class="recs">
+            <div class="rec" data-work="5" data-short="LAND ID MCP" data-open="true">
+              <button type="button" aria-expanded="true">
+                <span class="yr">2026 – now</span>
+                <span><span class="ti">Land id MCP</span><span class="co">Land id · Principal engineer</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  Land id's hosted MCP server. Customers connect it to an AI assistant and work
+                  with their Property Tours and Maps in conversation: “show me the flood plain
+                  for this listing” comes back as a shareable map with the flood zones already
+                  on. Sign-in is OAuth with separate scopes for writing, and reads go through one
+                  query tool over the same GraphQL schema as the public API.
+                </p>
+                <p class="tags"><span>MCP</span><span>OAuth 2.1</span><span>GraphQL</span><span>AI agents</span></p>
+                <p class="more"><a href="https://mcp.id.land/">mcp.id.land ↗</a><a href="projects.html#land-id-mcp">On the projects page →</a></p>
               </div>
             </div>
-          </article>
+            <div class="rec" data-work="4" data-short="LAND ID API">
+              <button type="button" aria-expanded="false">
+                <span class="yr">2026 – now</span>
+                <span><span class="ti">Land id API</span><span class="co">Land id · Principal engineer</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  Land id's public GraphQL API at developer.id.land. Built the GraphQL facade,
+                  auth, rate limiting, and the UI that let customers manage Property Tours, Maps,
+                  and teams from their own applications.
+                </p>
+                <p class="tags"><span>GraphQL</span><span>Auth</span><span>Rate limiting</span></p>
+                <p class="more"><a href="https://developer.id.land/">developer.id.land ↗</a><a href="projects.html#land-id-api">On the projects page →</a></p>
+              </div>
+            </div>
+            <div class="rec" data-work="3" data-short="AI PLATFORM">
+              <button type="button" aria-expanded="false">
+                <span class="yr">2026</span>
+                <span><span class="ti">Enterprise AI Platform</span><span class="co">HashiCorp · Staff engineer</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  Led discovery and prototyping for a platform to let customers securely deploy
+                  and manage agentic workloads, as either a multi-tenant managed service or a
+                  single-tenant on-premise deployment.
+                </p>
+                <p class="tags"><span>Agents</span><span>Multi-tenancy</span></p>
+                <p class="more"><a href="about.html">On the about page →</a></p>
+              </div>
+            </div>
+            <div class="rec" data-work="2" data-short="INFRAGRAPH">
+              <button type="button" aria-expanded="false">
+                <span class="yr">2024 – 2025</span>
+                <span><span class="ti">Project Infragraph</span><span class="co">HashiCorp · Lead engineer and architect</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  A real-time knowledge graph unifying resources, ownership, and policy across
+                  hybrid cloud into one queryable source of truth: the context layer AI agents
+                  need before acting on production infrastructure. Led the team through the
+                  acquisition by IBM.
+                </p>
+                <p class="tags"><span>Knowledge graph</span><span>Multi-tenancy</span></p>
+                <p class="more"><a href="projects.html#infragraph">On the projects page →</a></p>
+              </div>
+            </div>
+            <div class="rec" data-work="1" data-short="BYOK">
+              <button type="button" aria-expanded="false">
+                <span class="yr">2019 – 2022</span>
+                <span><span class="ti">Bring Your Own Key</span><span class="co">Workiva · Lead engineer and architect</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  Customer-managed encryption keys for a FedRAMP-authorized reporting platform,
+                  working directly with security teams at Fortune 100 companies and
+                  institutional banks.
+                </p>
+                <p class="tags"><span>Kubernetes CRDs</span><span>KMS</span></p>
+                <p class="more"><a href="projects.html#byok">On the projects page →</a></p>
+              </div>
+            </div>
+            <div class="rec" data-work="0" data-short="BLOB STORE">
+              <button type="button" aria-expanded="false">
+                <span class="yr">2017 – 2019</span>
+                <span><span class="ti">Encrypted Blob Storage</span><span class="co">Workiva · Lead engineer</span></span>
+              </button>
+              <div class="body">
+                <p>
+                  The encrypted object storage layer underneath Workiva's document platform,
+                  built for security and performance, and later extended to become the
+                  foundation for Bring Your Own Key.
+                </p>
+                <p class="tags"><span>Encryption at rest</span><span>Storage</span></p>
+                <p class="more"><a href="projects.html#blob-storage">On the projects page →</a></p>
+              </div>
+            </div>
+          </div>
 
-          <article class="timeline-org">
-            <div class="org-head">
-              <h3>
-                <a href="https://musicleague.com/" target="_blank" rel="noreferrer"
-                  >Music League</a
-                >
-              </h3>
-              <p class="org-meta">2016 &ndash; 2025</p>
+          <div class="liner">
+            <p class="kicker"><span>Notes</span></p>
+            <div class="liner-body">
+              <figure>
+                <blockquote>
+                  “You're great at explaining things to people and helping people reach
+                  consensus. There's lots of times where I'm thinking of something and trying to
+                  explain it, and then you join the meeting and say it in a different way that
+                  everyone understands.”
+                </blockquote>
+                <figcaption>John Maguire, colleague at HashiCorp</figcaption>
+              </figure>
+              <dl class="specs">
+                <dt>Where I've been</dt>
+                <dd>Land id, 2026 – now · HashiCorp, an IBM company, 2022 – 2026 · Music League, 2016 – 2025 · Workiva, 2014 – 2022. <a href="about.html">The full history →</a></dd>
+                <dt>Platforms</dt>
+                <dd>Kubernetes, AWS, Google Cloud, Vault, Consul</dd>
+                <dt>Systems</dt>
+                <dd>Distributed consistency, event-driven APIs, knowledge graphs, encryption and KMS, multi-tenancy</dd>
+                <dt>Practice</dt>
+                <dd>Technical leadership, hiring and team growth, API design, operations and on-call</dd>
+              </dl>
             </div>
-            <div class="role-list">
-              <div class="role">
-                <div class="role-title">
-                  <h4>Founder</h4>
-                  <span class="role-years">2016 &ndash; 2025</span>
-                </div>
-                <ul>
-                  <li>
-                    Sole engineer and operator for nine years — programming,
-                    infrastructure, support, cost management, and 24/7 on-call — from
-                    zero to hundreds of thousands of users. Sold my ownership stake in
-                    2025.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-org">
-            <div class="org-head">
-              <h3>
-                <a href="https://www.workiva.com/" target="_blank" rel="noreferrer"
-                  >Workiva</a
-                >
-              </h3>
-              <p class="org-meta">2014 &ndash; 2022</p>
-              <p class="org-blurb">
-                Cloud-native financial and regulated reporting — SEC filings, SOX
-                compliance, FedRAMP.
-              </p>
-            </div>
-            <div class="role-list">
-              <div class="role">
-                <div class="role-title">
-                  <h4>Staff Engineer, Data Platform</h4>
-                  <span class="role-years">2019 &ndash; 2022</span>
-                </div>
-                <ul>
-                  <li>
-                    Lead engineer and architect for Bring Your Own Key; architected the
-                    platform-wide migration off Adobe Flash and Python 2.
-                  </li>
-                </ul>
-              </div>
-              <div class="role">
-                <div class="role-title">
-                  <h4>Lead Engineer, Platform Teams</h4>
-                  <span class="role-years">2017 &ndash; 2019</span>
-                </div>
-                <ul>
-                  <li>
-                    Led the distributed graph traversal and calculation engine behind
-                    spreadsheet formulas and document edits; eliminated recurring OOM
-                    failures and cut operating costs 20%.
-                  </li>
-                </ul>
-              </div>
-              <div class="role">
-                <div class="role-title">
-                  <h4>Software Engineer, Product Development</h4>
-                  <span class="role-years">2014 &ndash; 2017</span>
-                </div>
-                <ul>
-                  <li>
-                    Core contributor to the Data Collection extension and the team's
-                    go-to engineer for customer escalations and root cause analysis.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
-
-        <p class="section-intro">
-          <a href="about.html" class="project-link"
-            >Read the longer version
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-        </p>
       </section>
 
-      <!-- ================= CTA ================= -->
-      <section class="cta reveal">
-        <h2>Let's talk.</h2>
-        <p>
-          Always happy to talk distributed systems, platform strategy, or what it
-          actually takes to run a consumer app solo for nine years.
-        </p>
-        <div class="hero-actions">
-          <a href="mailto:nathan.coleman@hey.com" class="btn btn-primary">
-            nathan.coleman@hey.com
-          </a>
-          <a
-            href="https://www.linkedin.com/in/nathandcoleman/"
-            target="_blank"
-            rel="noreferrer"
-            class="btn btn-secondary"
-            >LinkedIn</a
-          >
+      <!-- ================= FOR FUN ================= -->
+      <section class="sec" id="fun" aria-labelledby="fun-heading">
+        <div class="wrap">
+          <div class="shead">
+            <p class="kicker funk">For fun</p>
+            <div>
+              <h2 class="h2" id="fun-heading">Things I make for fun</h2>
+              <p class="lede">
+                Eighteen apps for iPhone, Mac, TV and the web. Two grew into real products; the
+                rest I made because I wanted them.
+              </p>
+            </div>
+          </div>
+          <div class="filters js-only" role="group" aria-label="Filter by platform"></div>
+          <div class="cat">
+            <article class="card" data-fun="0" data-p="Web" data-color="#3E7BE0" data-line="A social music game I ran for nine years" data-sticker="images/stickers/music-league.webp">
+              <div class="top"><img src="images/apps/music-league.webp" alt="" width="44" height="44" loading="lazy" /><span>Web</span></div>
+              <h3>Music League</h3>
+              <p>A social music game: friends submit songs to themed rounds, then vote. Hundreds of thousands of players on six continents, with me as its only engineer and operator for nine years.</p>
+              <p class="role">Founder · 2016 – 2025 · <a href="https://musicleague.com/">musicleague.com ↗</a></p>
+            </article>
+            <article class="card" data-fun="1" data-p="iPhone,Web" data-color="#E06A92" data-line="Music discovery through friends, not feeds" data-sticker="images/stickers/mixtape-hero.webp">
+              <div class="top"><img src="images/apps/mixtape-hero.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone · Web</span></div>
+              <h3>Mixtape Hero</h3>
+              <p>Music discovery through friends, not feeds. Swap tracks around a theme, vote, then see who picked what, playing entirely through Spotify and Apple Music.</p>
+              <p class="role">Co-founder · 2025 – now · <a href="https://mixtapehero.app/">mixtapehero.app ↗</a></p>
+            </article>
+            <article class="card" data-fun="2" data-p="iPhone,Web" data-color="#E89A2C" data-line="Catalogue a record shelf from one photo" data-sticker="images/stickers/vinyl-crate.webp">
+              <div class="top"><img src="images/apps/vinyl-crate.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone · Web</span></div>
+              <h3>Vinyl Crate</h3>
+              <p>Point the camera at a shelf and it adds a dozen records at once, down to the pressing. It runs the crate at vinyl.nathancoleman.dev.</p>
+              <p class="role"><a href="https://vinyl.nathancoleman.dev">vinyl.nathancoleman.dev ↗</a></p>
+            </article>
+            <article class="card" data-fun="3" data-p="iPhone" data-color="#E8C531" data-line="A pocket chord synth; the screen is the device" data-sticker="images/stickers/chordpocket.webp">
+              <div class="top"><img src="images/apps/chordpocket.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone · iPad</span></div>
+              <h3>ChordPocket</h3>
+              <p>A pocket chord synthesizer. The whole screen is the device: OLED, joystick, seven chord keys and a volume wheel.</p>
+            </article>
+            <article class="card" data-fun="4" data-p="Mac" data-color="#9B6BD6" data-line="Apple Music for the Mac, built around artwork" data-sticker="images/stickers/music-box.webp">
+              <div class="top"><img src="images/apps/music-box.webp" alt="" width="44" height="44" loading="lazy" /><span>Mac</span></div>
+              <h3>Music Box</h3>
+              <p>An Apple Music app for the Mac with full-height covers and colors that follow what's playing.</p>
+            </article>
+            <article class="card" data-fun="5" data-p="TV" data-color="#5FA88E" data-line="Two round-the-clock Seinfeld channels for TV" data-sticker="images/stickers/seinfeld.webp">
+              <div class="top"><img src="images/apps/seinfeld.webp" alt="" width="44" height="44" loading="lazy" /><span>Apple TV · Android TV</span></div>
+              <h3>Seinfeld 24/7</h3>
+              <p>Two round-the-clock Seinfeld channels. Pick a print on the fridge and the old TV tunes in.</p>
+            </article>
+            <article class="card" data-fun="6" data-p="iPhone" data-color="#A3283C" data-line="Price alerts for movies on the Apple TV store" data-sticker="images/stickers/matinee.webp">
+              <div class="top"><img src="images/apps/matinee.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Matinee</h3>
+              <p>An artwork-first price tracker for the Apple TV store, with a notification when a watched title drops in price.</p>
+            </article>
+            <article class="card" data-fun="7" data-p="iPhone" data-color="#C42B2B" data-line="Shared flights, styled after the TWA Flight Center" data-sticker="images/stickers/wheels-up.webp">
+              <div class="top"><img src="images/apps/wheels-up.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Wheels Up</h3>
+              <p>A two-person app for sharing flights, styled after the TWA Flight Center at JFK: Saarinen red, ivory and a split-flap departures board. A Live Activity runs while the plane is in the air.</p>
+            </article>
+            <article class="card" data-fun="8" data-p="iPhone" data-color="#D9824A" data-line="Follow a package from its tracking number" data-sticker="images/stickers/arrivals.webp">
+              <div class="top"><img src="images/apps/arrivals.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Arrivals</h3>
+              <p>Paste or share a tracking number and follow the package's route.</p>
+            </article>
+            <article class="card" data-fun="9" data-p="iPhone" data-color="#7B5CE0" data-line="Climate, charging and locks for my IONIQ 5" data-sticker="images/stickers/ion.webp">
+              <div class="top"><img src="images/apps/ion.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Ion</h3>
+              <p>An app for my Hyundai IONIQ 5 over Bluelink: climate, charging and locks, with a hand-sketched theme.</p>
+              <p class="role"><a href="projects.html#ion">On the projects page →</a></p>
+            </article>
+            <article class="card" data-fun="10" data-p="iPhone" data-color="#D7A43C" data-line="One thing worth doing each week" data-sticker="images/stickers/quilt.webp">
+              <div class="top"><img src="images/apps/quilt.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Quilt</h3>
+              <p>Pick one thing worth doing each week. Do it, and the week becomes a square in your quilt.</p>
+            </article>
+            <article class="card" data-fun="11" data-p="iPhone" data-color="#7FA548" data-line="Map every outlet in the house to its breaker" data-sticker="images/stickers/keepstead.webp">
+              <div class="top"><img src="images/apps/keepstead.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Keepstead</h3>
+              <p>Scan each room with LiDAR, tag every outlet and switch, and map them to their breakers.</p>
+            </article>
+            <article class="card" data-fun="12" data-p="iPhone,Mac" data-color="#4F5FE6" data-line="A Wrapped-style recap of one text thread" data-sticker="images/stickers/text-wrapped.webp">
+              <div class="top"><img src="images/apps/text-wrapped.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone · Mac</span></div>
+              <h3>Text Wrapped</h3>
+              <p>A Wrapped-style recap of your whole Messages thread with one person or group.</p>
+            </article>
+            <article class="card" data-fun="13" data-p="iPhone" data-color="#D9B22E" data-line="New numbers wait until you say yes" data-sticker="images/stickers/screener.webp">
+              <div class="top"><img src="images/apps/screener.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Screener</h3>
+              <p>New numbers wait until you say yes. Say no and they stay in Junk, silently, for good.</p>
+            </article>
+            <article class="card" data-fun="14" data-p="iPhone" data-color="#E58E76" data-line="A photo for every contact" data-sticker="images/stickers/friendly-faces.webp">
+              <div class="top"><img src="images/apps/friendly-faces.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>Friendly Faces</h3>
+              <p>Finds contacts without a photo and suggests one from Gravatar.</p>
+            </article>
+            <article class="card" data-fun="15" data-p="iPhone" data-color="#6EAD3E" data-line="The cheapest HelloFresh recipes at your store" data-sticker="images/stickers/hellofrugal.webp">
+              <div class="top"><img src="images/apps/hellofrugal.webp" alt="" width="44" height="44" loading="lazy" /><span>iPhone</span></div>
+              <h3>HelloFrugal</h3>
+              <p>Snap HelloFresh recipe cards; it finds the three cheapest to cook at your own grocery store.</p>
+            </article>
+            <article class="card" data-fun="16" data-p="Mac" data-color="#3FA3C4" data-line="A grid window manager for the Mac" data-sticker="images/stickers/tessera.webp">
+              <div class="top"><img src="images/apps/tessera.webp" alt="" width="44" height="44" loading="lazy" /><span>Mac</span></div>
+              <h3>Tessera</h3>
+              <p>Press a key, drag across a grid, and the window snaps there.</p>
+            </article>
+            <article class="card" data-fun="17" data-p="Mac" data-color="#45B596" data-line="A Mac cleaner that knows about Claude Code" data-sticker="images/stickers/brisk.webp">
+              <div class="top"><img src="images/apps/brisk.webp" alt="" width="44" height="44" loading="lazy" /><span>Mac</span></div>
+              <h3>Brisk</h3>
+              <p>A Mac cleaner with first-class cleanup for what Claude Code and the Claude app leave behind.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WRITING ================= -->
+      <section class="sec" id="writing" aria-labelledby="writing-heading">
+        <div class="wrap">
+          <div class="shead">
+            <p class="kicker"><span>Writing</span></p>
+            <div>
+              <h2 class="h2" id="writing-heading">Short essays</h2>
+              <p class="lede">On shipping, wanting things and moving on. <a href="writing.html">All writing →</a></p>
+            </div>
+          </div>
+          <div class="posts">
+            <a data-post="0" href="writing/there-is-no-spoon.html"><span>There is no spoon</span><time datetime="2025-02-07">Feb 2025</time></a>
+            <a data-post="1" href="writing/the-power-of-knowing-what-you-want.html"><span>The Power of Knowing What You Want</span><time datetime="2024-10-13">Oct 2024</time></a>
+            <a data-post="2" href="writing/i-dont-live-here-anymore.html"><span>I Don’t Live Here Anymore</span><time datetime="2024-10-12">Oct 2024</time></a>
+            <a data-post="3" href="writing/the-journey-or-the-destination.html"><span>The Journey or the Destination</span><time datetime="2024-09-29">Sep 2024</time></a>
+            <a data-post="4" href="writing/on-shipping-in-iterations.html"><span>On Shipping in Iterations</span><time datetime="2024-02-22">Feb 2024</time></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RECORDS ================= -->
+      <section class="sec" id="records" aria-labelledby="records-heading">
+        <div class="wrap">
+          <div class="shead">
+            <p class="kicker"><span>Off the clock</span></p>
+            <div><h2 class="h2" id="records-heading">Flip through my records</h2></div>
+          </div>
+          <div class="records">
+            <div class="disc" aria-hidden="true"></div>
+            <div>
+              <p>
+                Everything on my shelf, from Chicago X to colored-vinyl hardcore represses:
+                artist, year, label and pressing for each one. I catalogue it with Vinyl Crate,
+                an app I built that reads covers and spines from a photo.
+              </p>
+              <a class="link" href="https://vinyl.nathancoleman.dev">Browse the crate →</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p>&copy; 2026 Nathan Coleman</p>
-        <div class="footer-links">
-          <a href="https://github.com/nathancoleman" target="_blank" rel="noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/nathandcoleman/"
-            target="_blank"
-            rel="noreferrer"
-            >LinkedIn</a
-          >
-          <a href="mailto:nathan.coleman@hey.com">Email</a>
+    <footer class="foot" id="contact">
+      <div class="wrap">
+        <div class="row">
+          <h2>Get in touch</h2>
+          <a class="link" href="mailto:nathan.coleman@hey.com">Email</a>
+          <a class="link" href="https://github.com/nathancoleman" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="link" href="https://www.linkedin.com/in/nathandcoleman/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
+        <p class="colophon">
+          © 2026 Nathan Coleman. Headings in SF Pro Rounded (Nunito where it isn't installed).
+          Plain HTML, CSS and a little JavaScript, no build step.
+          <a href="index.html?home=classic">See the original home page</a>.
+        </p>
       </div>
+      <div class="toast" role="status"></div>
     </footer>
 
-    <script src="main.js"></script>
+    <script src="home.js"></script>
   </body>
 </html>
