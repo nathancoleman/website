@@ -10,7 +10,6 @@
     />
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://nathancoleman.dev/" />
-    <script>try{localStorage.setItem("nc-home","classic")}catch(e){}</script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nathan Coleman" />
     <meta property="og:locale" content="en_US" />
@@ -51,10 +50,44 @@
         ]
       }
     </script>
+    <style>
+      /* Home page switcher, shared idea with index.html, drawn in this design's own style. */
+      .home-switch { position: relative; z-index: 60; display: flex; justify-content: center; padding: 10px 16px 0; font-family: var(--font-body); }
+      .home-switch details { width: min(100%, 880px); }
+      .home-switch summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; width: max-content; margin: 0 auto; padding: 6px 14px; border-radius: var(--radius-full); background: var(--bg-surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm); font-size: 13px; color: var(--text-secondary); }
+      .home-switch summary::-webkit-details-marker { display: none; }
+      .home-switch summary::after { content: "▾"; font-size: 11px; }
+      .home-switch summary b { color: var(--text-primary); font-family: var(--font-display); font-weight: 600; }
+      .home-switch summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .hs-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-bright); }
+      .hs-panel { margin-top: 10px; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+      .hs-head { margin: 0 0 10px; font-size: 12px; color: var(--text-muted); }
+      .hs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+      .hs-grid a { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); }
+      .hs-grid a:hover { border-color: var(--accent); }
+      .hs-grid a b { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+      .hs-grid a small { font-size: 12px; color: var(--text-muted); }
+      .hs-grid a[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+      .hs-grid a.hs-shuffle { border-style: dashed; }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <p style="margin:0;padding:10px 16px;text-align:center;font:500 14px/1.4 Manrope,system-ui,sans-serif;background:#0f172a;color:#e2e8f0">This is the original home page. <a href="index.html?home=random" style="color:#7dd3fc">Try the new one</a></p>
+    <div class="home-switch">
+      <details>
+        <summary><span class="hs-dot" aria-hidden="true"></span>Home page: <b>Floating cards</b></summary>
+        <div class="hs-panel">
+          <p class="hs-head">Pick a home page · each visit shows one at random</p>
+          <div class="hs-grid">
+            <a href="index.html?home=radio"><b>Table radio</b><small>AM for the day job, FM for fun</small></a>
+            <a href="index.html?home=groove"><b>Hold the groove</b><small>Tap along with the click</small></a>
+            <a href="index.html?home=case"><b>Road case</b><small>Latches, foam and stickers</small></a>
+            <a href="index.html?home=cards" aria-current="true"><b>Floating cards</b><small>The original design: soft glow, floating cards</small></a>
+            <a class="hs-shuffle" href="index.html?home=random&amp;not=cards"><b>Shuffle</b><small>A different one each visit</small></a>
+          </div>
+        </div>
+      </details>
+    </div>
 
     <!-- Ambient background -->
     <div class="bg-ambient" aria-hidden="true">
@@ -77,7 +110,7 @@
         </a>
         <div class="nav-links">
           <div class="nav-pages" id="nav-menu">
-            <a href="index.html?home=random" class="nav-link active" aria-current="page">Home</a>
+            <a href="index.html?home=cards" class="nav-link active" aria-current="page">Home</a>
             <a href="about.html" class="nav-link">About</a>
             <a href="projects.html" class="nav-link">Projects</a>
             <a href="writing.html" class="nav-link">Writing</a>

@@ -5,16 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Nathan Coleman | Principal Engineer</title>
     <script>
-      /* Home page choice: ?home=<key|random|classic> sets it; "classic" sends visitors to the original design. */
+      /* Which home page to show. Four designs: radio, groove, case (centrepieces on this page)
+         and "cards", the original design at classic.html. A visitor's pick is remembered;
+         otherwise each visit gets one at random. ?home=<key> picks, ?home=random forgets,
+         and &not=<key> keeps a shuffle from landing on the same one again. */
       (function () {
-        var key = "nc-home", pref = null;
+        var store = "nc-home", keys = ["radio", "groove", "case", "cards"], pref = null, not = null;
         try {
-          var q = new URLSearchParams(location.search).get("home");
-          if (q === "random") localStorage.removeItem(key);
-          else if (q) localStorage.setItem(key, q);
-          pref = localStorage.getItem(key);
+          var p = new URLSearchParams(location.search), q = p.get("home");
+          not = p.get("not");
+          if (q === "classic") q = "cards";
+          if (q === "random") localStorage.removeItem(store);
+          else if (keys.indexOf(q) >= 0) localStorage.setItem(store, q);
+          pref = localStorage.getItem(store);
+          if (pref === "classic") { pref = "cards"; localStorage.setItem(store, pref); }
         } catch (e) {}
-        if (pref === "classic") location.replace("classic.html");
+        var pick = keys.indexOf(pref) >= 0 ? pref : null;
+        if (!pick) { var pool = keys.filter(function (k) { return k !== not; }); pick = pool[Math.floor(Math.random() * pool.length)]; }
+        if (pick === "cards") location.replace("classic.html");
+        else window.ncHome = pick;
       })();
     </script>
     <meta
@@ -122,7 +131,7 @@
       <section class="sec" id="day" aria-labelledby="day-heading">
         <div class="wrap">
           <div class="shead">
-            <p class="kicker day dayk">The day job</p>
+            <p class="kicker day">Work</p>
             <div>
               <h2 class="h2" id="day-heading">The day job</h2>
               <p class="lede">
@@ -261,7 +270,7 @@
       <section class="sec" id="fun" aria-labelledby="fun-heading">
         <div class="wrap">
           <div class="shead">
-            <p class="kicker funk">For fun</p>
+            <p class="kicker">Side projects</p>
             <div>
               <h2 class="h2" id="fun-heading">Things I make for fun</h2>
               <p class="lede">
@@ -423,7 +432,7 @@
         <p class="colophon">
           © 2026 Nathan Coleman. Headings in SF Pro Rounded (Nunito where it isn't installed).
           Plain HTML, CSS and a little JavaScript, no build step.
-          <a href="index.html?home=classic">See the original home page</a>.
+          <a href="index.html?home=cards">See Floating cards, the original design</a>.
         </p>
       </div>
       <div class="toast" role="status"></div>
