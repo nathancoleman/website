@@ -8,7 +8,8 @@ dependencies, no framework. Every file in this repo is the file that ships.
 ```
 index.html      Home — hero, about, pull quote, selected work, condensed experience
 about.html      Long-form bio, full experience timeline, education
-projects.html   Music League, Mixtape Hero, BYOK, Encrypted Blob Storage, Ion
+projects.html   Land id API, Land id MCP, Music League, Mixtape Hero, BYOK,
+                Encrypted Blob Storage, Ion
 writing.html    Index of essays, newest first
 writing/        One page per essay (imported from world.hey.com/nathan.coleman)
 styles.css      All styling. Design tokens live in :root at the top.

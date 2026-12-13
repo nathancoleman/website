@@ -6,7 +6,7 @@
     <title>Projects | Nathan Coleman</title>
     <meta
       name="description"
-      content="The Land id API, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, encrypted blob storage, and Ion — a public developer API, two consumer products, three pieces of enterprise infrastructure, and a personal iOS app."
+      content="The Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, encrypted blob storage, and Ion — a public developer API and MCP server, two consumer products, three pieces of enterprise infrastructure, and a personal iOS app."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nathancoleman.dev/projects.html" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Projects | Nathan Coleman" />
     <meta
       property="og:description"
-      content="A public developer API, two consumer products I founded, three pieces of enterprise infrastructure, and a personal iOS app."
+      content="A public developer API and MCP server, two consumer products I founded, three pieces of enterprise infrastructure, and a personal iOS app."
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -131,9 +131,9 @@
       <section>
         <div class="section-header entrance">
           <p class="section-label">Projects</p>
-          <h1 class="section-title">Seven worth talking about.</h1>
+          <h1 class="section-title">Eight worth talking about.</h1>
           <p class="section-intro">
-            The public API I'm working on now, two consumer products I founded and
+            The public API and MCP server I'm working on now, two consumer products I founded and
             ran, three pieces of enterprise infrastructure that regulated customers
             depend on every day, and an app I built for my own car.
           </p>
@@ -192,6 +192,72 @@
                   rel="noreferrer"
                 >
                   developer.id.land
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ============ LAND ID MCP ============ -->
+          <article class="project-card reveal" id="land-id-mcp">
+            <div class="project-aside">
+              <div class="project-mark">
+                <img src="images/land-id.svg" alt="Land id logo" width="56" height="56" />
+              </div>
+              <p class="project-kicker">Land id &middot; 2026 &ndash; present</p>
+              <ul class="tag-list">
+                <li class="tag">MCP</li>
+                <li class="tag">OAuth 2.1</li>
+                <li class="tag">GraphQL</li>
+                <li class="tag">AI agents</li>
+              </ul>
+            </div>
+            <div class="project-body">
+              <h3>Land id MCP</h3>
+              <p class="project-role">Principal engineer</p>
+              <p>
+                Land id's hosted MCP server. Customers connect it to an AI assistant
+                and work with their Property Tours and Maps in conversation: "show me
+                the flood plain for this listing" comes back as a shareable map with
+                the flood zones already on.
+              </p>
+              <ul class="project-points">
+                <li>
+                  Remote and hosted at mcp.id.land, so there's nothing to install.
+                  Customers sign in with their Land id account over OAuth, with
+                  separate scopes for writing tours and maps.
+                </li>
+                <li>
+                  Reads go through one query tool over the same GraphQL schema as the
+                  public API, so an assistant asks for only the fields it needs.
+                </li>
+                <li>
+                  Tools to create a Property Tour from an address, points on a parcel,
+                  or a GeoJSON or KML boundary; build and edit maps and their data
+                  overlays like flood zones, soils, and wetlands; organize folders; and
+                  pull property reports.
+                </li>
+              </ul>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href="https://mcp.id.land/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  mcp.id.land
                   <svg
                     width="14"
                     height="14"
