@@ -51,7 +51,10 @@ For GitHub Pages: push to `main`, then enable Pages from the repository root.
 
 - Colors, spacing, radii, and fonts are CSS custom properties in `:root`. Change
   the palette there, not in individual rules.
-- The accent blues (`#1155cc`, `#0096ff`) are pulled from the resume.
+- The accent blue is `#1981f7`, picked by eye against my framed print of Draplin
+  Design Co.'s "Thick Lines" poster No. 01. It carries the glows, gradients and
+  favicon; `#156fd4`, a deeper shade of it, carries text so links stay readable
+  (4.7:1 on the page).
 - Fonts are Space Grotesk (display) and Manrope (body), loaded from Google Fonts.
 - Header, footer, and nav markup are duplicated across every page, including
   `writing.html` and each page in `writing/`. That is deliberate — the cost of
