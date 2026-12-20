@@ -42,6 +42,7 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">GraphQL</li>
                 <li class="tag">Auth</li>
                 <li class="tag">Rate limiting</li>
@@ -95,6 +96,7 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">MCP</li>
                 <li class="tag">OAuth 2.1</li>
                 <li class="tag">GraphQL</li>
@@ -144,6 +146,9 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Python</li>
+                <li class="tag">MongoDB</li>
+                <li class="tag">Go</li>
                 <li class="tag">PostgreSQL</li>
                 <li class="tag">Cloud-native</li>
                 <li class="tag">Consumer social</li>
@@ -164,6 +169,10 @@
                 and Discord servers did together every week.
               </p>
               <ul class="project-points">
+                <li>
+                  Built the first version with Python and MongoDB, then migrated
+                  to Go and PostgreSQL.
+                </li>
                 <li>
                   Grew from zero to hundreds of thousands of users across six
                   continents as the only engineer.
@@ -227,6 +236,7 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">PostgreSQL</li>
                 <li class="tag">Graphs</li>
                 <li class="tag">Spotify API</li>
@@ -291,6 +301,7 @@
               </div>
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">Knowledge graph</li>
                 <li class="tag">Event-driven APIs</li>
                 <li class="tag">Multi-tenancy</li>
@@ -359,6 +370,7 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">Kubernetes</li>
                 <li class="tag">Controllers &amp; CRDs</li>
                 <li class="tag">KMS</li>
@@ -410,6 +422,7 @@
 
 
               <ul class="tag-list">
+                <li class="tag">Go</li>
                 <li class="tag">Encryption at rest</li>
                 <li class="tag">Object storage</li>
                 <li class="tag">Amazon S3</li>
@@ -463,6 +476,7 @@
             <div class="project">
               <div class="project-aside">
                 <ul class="tag-list">
+                  <li class="tag">Python 2</li>
                   <li class="tag">Graph traversal</li>
                   <li class="tag">Google App Engine</li>
                   <li class="tag">Google Compute Engine</li>
@@ -471,15 +485,21 @@
               <div class="project-body">
                 <p class="project-role">Lead engineer</p>
                 <p>
-                  Change one cell in a spreadsheet and dozens of formulas may need
-                  to recalculate. At Workiva, I led work on the distributed engine
-                  that followed those dependencies through a directed graph of
-                  formulas. It ran on Google App Engine and Google Compute Engine.
+                  When a spreadsheet cell changed, Workiva’s calculation engine
+                  traversed a directed graph of formulas to determine which results
+                  needed to be recalculated. The engine ran on Google App Engine
+                  and Google Compute Engine and was written in Python 2.
+                </p>
+                <p>
+                  I joined the team and later became its lead engineer. After I
+                  moved the engine into maintenance mode, it ran for years without
+                  further engineering work.
                 </p>
                 <ul class="project-points">
-                  <li>Eliminated recurring out-of-memory failures.</li>
-                  <li>Cut Google App Engine operating costs by 20% by compressing
-                    payloads, deduplicating in-flight jobs, and tuning graph traversal.</li>
+                  <li>Cut Google App Engine operating costs by 20%, primarily by
+                    preventing duplicate calculations and reducing memory use.</li>
+                  <li>Kept jobs within Google’s memory quota and eliminated recurring
+                    out-of-memory failures.</li>
                 </ul>
                 <div class="project-links">
                   <a href="about.html#workiva-platform">My platform engineering role at Workiva</a>
