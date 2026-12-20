@@ -18,7 +18,7 @@ function openProject(){
 }
 openProject()
 window.addEventListener('hashchange',openProject)
-document.querySelectorAll('details').forEach(card=>card.addEventListener('toggle',()=>{
+document.querySelectorAll('details[id]').forEach(card=>card.addEventListener('toggle',()=>{
  if(card.open) history.replaceState(null,'','#'+card.id)
  else if(location.hash==='#'+card.id)history.replaceState(null,'',location.pathname+location.search)
 }))

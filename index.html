@@ -6,7 +6,7 @@
     <title>Nathan Coleman | Principal Engineer</title>
     <meta
       name="description"
-      content="Principal engineer in New York working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva."
+      content="Principal engineer in Birmingham, Alabama working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nathancoleman.dev/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Nathan Coleman | Principal Engineer" />
     <meta
       property="og:description"
-      content="Principal engineer in New York building distributed systems and developer platforms."
+      content="Principal engineer in Birmingham, Alabama building distributed systems and developer platforms."
     />
     <meta property="og:url" content="https://nathancoleman.dev/" />
     <meta property="og:image" content="https://nathancoleman.dev/images/social/index.png" />
@@ -28,7 +28,7 @@
     <meta name="twitter:image" content="https://nathancoleman.dev/images/social/index.png" />
     <meta name="twitter:image:alt" content="Nathan Coleman with the Station synthesizer" />
     <meta name="twitter:title" content="Nathan Coleman | Principal Engineer" />
-    <meta name="twitter:description" content="Principal engineer in New York working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva." />
+    <meta name="twitter:description" content="Principal engineer in Birmingham, Alabama working on auth, APIs, and infrastructure at Land id. Co-founder of Mixtape Hero, founder of Music League, previously HashiCorp and Workiva." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -40,8 +40,8 @@
         "url": "https://nathancoleman.dev/",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "New York",
-          "addressRegion": "NY",
+          "addressLocality": "Birmingham",
+          "addressRegion": "AL",
           "addressCountry": "US"
         },
         "alumniOf": "Auburn University",
@@ -53,8 +53,9 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="station.svg">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="station.css">
+<link rel="stylesheet" href="station.css?v=terrain">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="terrain.css">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -63,18 +64,41 @@
 <main id="main">
 <div><h1>nathan<br>coleman<span>.</span></h1>
 <p>Principal engineer at Land id. I build distributed systems and apps for sharing music with friends.</p>
-<div class="location mono"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg>New York, NY &nbsp; <time></time></div></div>
-<section class="instrument" aria-label="Playable synthesizer"><div class="deck">
+<div class="location mono">
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+<g transform="rotate(-23 22 22)"><circle cx="22" cy="22" r="20"/><ellipse cx="22" cy="22" rx="10" ry="20"/>
+<path d="M22 2v40M2 22h40M5 11q17 7 34 0M5 33q17-7 34 0"/></g>
+<circle cx="17" cy="12" r="5.4" fill="var(--accent)" stroke="#f4f4f1"/></svg>
+<div><div class="local">Birmingham, AL <time aria-label="Central Time"></time></div>
+<div class="coords" title="Birmingham city coordinates">33.52° N &nbsp; 86.81° W</div></div>
+</div></div>
+<section class="instrument" aria-label="Synth and terrain sequencer">
+<div class="deck">
 <div class="upper">
-<div class="screen"><div class="readout"><strong>NC–01</strong><span id="note">C4</span></div>
+<div class="screen">
+<div class="readout"><strong id="wave">NC–01</strong><span id="tempo"></span><span id="note">C4</span></div>
+<div class="display">
+<canvas id="map" width="960" height="432" aria-label="Trace a new melody on the contour map"></canvas>
+<div class="map-key" aria-hidden="true"><span id="scaleBar"></span><svg viewBox="0 0 24 44"><text x="12" y="13" text-anchor="middle" fill="white" font-size="15">N</text><path d="M12 17L2 42l10-6 10 6z" fill="white"/><path d="M12 21v14l7 4z" fill="#222"/></svg></div>
 <svg id="scope" viewBox="0 0 280 90"><path id="signal"/></svg>
-<div class="readout"><span id="wave">SINE</span><span id="tempo">96 BPM</span></div></div>
-<div class="dial"><button class="knob" style="--c:var(--wave-color,#428be3)" aria-label="Waveform"></button>wave</div>
+</div>
+<div class="readout" id="lowerLine"><span id="alt"></span><canvas width="440" height="60" id="profile"></canvas><span id="km"></span></div>
+</div>
+<div class="controls">
+<div class="modes"><button class="pad" id="synth" aria-pressed="true">synth</button><button class="pad" id="terrain" disabled aria-pressed="false">terrain</button></div>
+<div class="dials"><div class="dial"><button class="knob" style="--c:var(--wave-color,#428be3)" aria-label="Waveform"></button><span id="first">wave</span></div>
 <div class="dial"><button class="knob" style="--c:var(--tempo-color,#65af86)" aria-label="Tempo"></button>tempo</div>
 <div class="dial"><button class="knob" style="--c:var(--accent)" aria-label="Volume"></button>vol</div>
-<div class="speaker"></div></div>
-<div class="lower"><div class="transport"><button class="pad" id="play" aria-label="Play loop" aria-pressed="false"></button><button class="pad" id="stop" aria-label="Stop"></button></div><div class="keys"></div></div></div></section>
-</main>
+</div>
+<div class="choose"><select aria-label="Terrain preset" id="preset" class="pad"><option>Birmingham, AL</option><option>NYC</option><option>Auburn, AL</option><option>Columbus, GA</option></select><button class="pad" id="reset" aria-label="Restore preset route" title="Restore preset route">↺</button></div>
+<div class="speaker"></div></div></div>
+<div class="lower"><div class="transport"><button class="pad" id="play" aria-label="Play loop" aria-pressed="false"></button><button class="pad" id="stop" aria-label="Stop"></button></div><div class="keys"></div></div></div>
+<details class="guide"><summary>Play the route or draw your own on the map.</summary>
+<div id="position" class="mono"></div>
+<p>Press play to follow the line. Higher ground plays higher notes, steeper slopes play louder, and longer stretches last longer. Each route spans 16 notes. You can play the keys over the loop.</p>
+<p>Drag across the map to replace the route. Tap the reset button beside the place name to restore it. Tap a knob or drag vertically to adjust it.</p>
+<p>The four maps center on Central Park in NYC, Birmingham and Auburn in Alabama, and Columbus in Georgia. Routes are for music only. Elevations are approximate, with negative samples treated as sea level. <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> from AWS, including USGS elevation data. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Data credits</a></p></details>
+</section></main>
 <section id="work"><div class="bar"><div class="tabs"><button>projects</button><button>writing</button></div><a id="all" href="projects.html">all projects</a></div><div id="list"></div></section>
 <section class="reveal" id="side-projects" aria-labelledby="side-heading">
         <h2 id="side-heading">side projects<span>.</span></h2>
@@ -243,5 +267,5 @@
       </section>
 <footer><span class="mono">© Nathan Coleman</span><div class="social"><a href="https://github.com/nathancoleman">github</a><a href="https://www.linkedin.com/in/nathandcoleman/">linkedin</a><a href="mailto:nathan.coleman@hey.com">email</a></div></footer>
 <dialog><button aria-label="Close" onclick="this.parentElement.close()">×</button><div></div></dialog>
-<script src="station.js"></script>
-<script src="home.js"></script></body></html>
+<script src="station.js?v=terrain"></script>
+<script src="home.js?v=terrain"></script></body></html>
