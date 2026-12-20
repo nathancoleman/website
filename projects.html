@@ -369,11 +369,9 @@
 
               <p class="project-role">Lead engineer and architect</p>
               <p>
-                Enterprise customers filing with the SEC don't want to take anyone's
-                word about encryption — they want to hold the key and be able to revoke
-                it. Bring Your Own Key gave Workiva's customers control of the
-                encryption keys protecting their data, across a platform built for SOX
-                compliance and FedRAMP authorization.
+                Bring Your Own Key (BYOK) let Workiva customers manage and revoke
+                their own encryption keys. Those keys protected both blob storage
+                and the SQL databases behind documents, spreadsheets, and presentations.
               </p>
               <ul class="project-points">
                 <li>
@@ -381,8 +379,8 @@
                   per-customer key material and its lifecycle.
                 </li>
                 <li>
-                  Extended the encrypted blob storage layer I'd previously built so
-                  customer-managed keys covered both object storage and MySQL.
+                  Integrated customer-managed keys with MySQL and the encrypted
+                  blob storage system I had previously built.
                 </li>
                 <li>
                   Ran proofs of concept against multiple key management vendors,
@@ -430,9 +428,8 @@
                   security posture and read/write performance.
                 </li>
                 <li>
-                  Became the foundation that Bring Your Own Key was later built on,
-                  which is the real test of a storage abstraction: it held up when the
-                  key ownership model changed underneath it.
+                  Later added support for customer-managed keys as part of
+                  <a href="#byok">Bring Your Own Key</a>.
                 </li>
                 <li>
                   Built during the same stretch as the distributed consistency work for

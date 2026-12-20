@@ -9,7 +9,7 @@ const projects=[
 ['Project Infragraph','Infrastructure knowledge graph','Lead engineer',[['Read project details','projects.html#infragraph']],'At HashiCorp I led the team building a real-time knowledge graph that connects cloud resources to their owners, applications, and policies.','<path d="M20 2L36 11v18l-16 9-16-9V11zM4 11l16 9 16-9M20 20v18"/>'],
 ['Encrypted Storage','Data protection at Workiva','Lead engineer',
  [['Blob Storage','projects.html#blob-storage'],['BYOK','projects.html#byok']],
- 'At Workiva, I built encrypted blob storage for attachments, filing artifacts, images, and fonts. I later extended it so customers could manage their own encryption keys.',
+ 'At Workiva, I built encrypted blob storage for attachments, filing artifacts, images, and fonts. I later designed Bring Your Own Key so customers could manage encryption keys for both blob storage and the SQL databases behind documents, spreadsheets, and presentations.',
  '<rect x="6" y="17" width="28" height="20" rx="4"/><path d="M12 17v-6a8 8 0 0 1 16 0v6M20 27v5"/><circle cx="20" cy="25" r="2"/>']]
 const posts=['There is no spoon','The Power of Knowing What You Want','I Don’t Live Here Anymore','The Journey Or The Destination','On Shipping In Iterations']
 function render(scroll){
