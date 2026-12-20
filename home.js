@@ -1,16 +1,30 @@
 function tick(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'America/Chicago'})+' CT'}
 tick();setInterval(tick,1000)
 const projects=[
-['Mixtape Hero','Music discovery with friends','Co-founder','https://mixtapehero.app/','Pick a theme and add a track from Spotify or Apple Music. Listen together, vote, then find out who picked each song.','<rect x="2" y="7" width="36" height="26" rx="3"/><rect x="8" y="12" width="24" height="10" rx="5"/><circle cx="13" cy="17" r="2"/><circle cx="27" cy="17" r="2"/><path d="M8 33l3-7h18l3 7"/>'],
-['Music League','A social music game','Founder','https://musicleague.com/','I built and ran Music League for nine years as its sole engineer. What started as a game with friends grew to hundreds of thousands of players across six continents.','<circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="1"/><path d="M7 20A13 13 0 0 1 20 7M33 20a13 13 0 0 1-13 13"/>'],
-['Land id API','Geospatial data platform','Principal engineer',site+'projects.html#land-id-api','I work on the public GraphQL API that lets customers manage maps, property tours, and teams from their own applications.','<path d="M2 10l12-6 12 6 12-6v26l-12 6-12-6-12 6zM14 4v26m12 6V10"/>'],
-['Project Infragraph','Infrastructure knowledge graph','Lead engineer',site+'projects.html#infragraph','At HashiCorp I led the team building a real-time knowledge graph that connects cloud resources to their owners, applications, and policies.','<path d="M20 2L36 11v18l-16 9-16-9V11zM4 11l16 9 16-9M20 20v18"/>']]
+['Mixtape Hero','Music discovery with friends','Co-founder',[['Read project details','projects.html#mixtape-hero'],['Visit Mixtape Hero','https://mixtapehero.app/']],'Pick a theme and add a track from Spotify or Apple Music. Listen together, vote, then find out who picked each song.','<rect x="2" y="7" width="36" height="26" rx="3"/><rect x="8" y="12" width="24" height="10" rx="5"/><circle cx="13" cy="17" r="2"/><circle cx="27" cy="17" r="2"/><path d="M8 33l3-7h18l3 7"/>'],
+['Music League','A social music game','Founder',[['Read project details','projects.html#music-league'],['Visit Music League','https://musicleague.com/']],'I built and ran Music League for nine years as its sole engineer. What started as a game with friends grew to hundreds of thousands of players across six continents.','<circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="6"/><circle cx="20" cy="20" r="1"/><path d="M7 20A13 13 0 0 1 20 7M33 20a13 13 0 0 1-13 13"/>'],
+['Land id API + MCP','Geospatial data platform','Principal engineer',
+ [['Land id API','projects.html#land-id-api'],['Land id MCP','projects.html#land-id-mcp']],
+ 'I work on the GraphQL API and MCP server that let customers manage maps and property tours from their own apps or through an AI assistant.','<path d="M2 10l12-6 12 6 12-6v26l-12 6-12-6-12 6zM14 4v26m12 6V10"/>'],
+['Project Infragraph','Infrastructure knowledge graph','Lead engineer',[['Read project details','projects.html#infragraph']],'At HashiCorp I led the team building a real-time knowledge graph that connects cloud resources to their owners, applications, and policies.','<path d="M20 2L36 11v18l-16 9-16-9V11zM4 11l16 9 16-9M20 20v18"/>'],
+['Encrypted Storage','Data protection at Workiva','Lead engineer',
+ [['Blob Storage','projects.html#blob-storage'],['BYOK','projects.html#byok']],
+ 'I built encrypted blob storage for Workiva’s documents and spreadsheets, then extended it so customers could manage their own encryption keys.',
+ '<rect x="6" y="17" width="28" height="20" rx="4"/><path d="M12 17v-6a8 8 0 0 1 16 0v6M20 27v5"/><circle cx="20" cy="25" r="2"/>']]
 const posts=['There is no spoon','The Power of Knowing What You Want','I Don’t Live Here Anymore','The Journey Or The Destination','On Shipping In Iterations']
 function render(scroll){
 const writing=location.hash==='#writing',tab=writing?'writing':'projects'
 document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('active',b.textContent===tab);b.setAttribute('aria-pressed',b.textContent===tab);b.onclick=()=>location.hash=b.textContent})
 $('#all').href=site+tab+'.html';$('#all').textContent='all '+tab
-$('#list').innerHTML=writing?posts.map(t=>'<a class="row post" href="'+site+'writing/'+t.toLowerCase().replace('’','').replaceAll(' ','-')+'.html"><b>'+t+'</b><i>›</i></a>').join(''):projects.map(([name,what,role,url,desc,icon])=>'<button class="row" aria-expanded="false"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">'+icon+'</svg><b>'+name+'</b><span>'+what+'</span><small>'+role+'</small><i>+</i></button><div class="detail" hidden><p>'+desc+'</p>'+(url.startsWith(site)?'':'<a style="margin-right:22px" href="projects.html#'+name.toLowerCase().replaceAll(' ','-')+'">Read project details</a>')+'<a href="'+url+'">'+(url.startsWith(site)?'Read project details':'Visit '+name)+'</a></div>').join('')
+$('#list').innerHTML=writing?posts.map(t=>'<a class="row post" href="'+site+'writing/'+t.toLowerCase().replace('’','').replaceAll(' ','-')+'.html"><b>'+t+'</b><i>›</i></a>').join(''):projects.map(([name,what,role,links,desc,icon])=>`
+  <button class="row" aria-expanded="false">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">${icon}</svg>
+    <b>${name}</b><span>${what}</span><small>${role}</small><i>+</i>
+  </button>
+  <div class="detail" hidden>
+    <p>${desc}</p>
+    <div class="detail-links">${links.map(([label,href])=>`<a href="${href}">${label}</a>`).join('')}</div>
+  </div>`).join('')
 document.querySelectorAll('button.row').forEach(b=>b.onclick=()=>{let d=b.nextElementSibling;d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden)})
 if(scroll && ['#projects','#writing'].includes(location.hash))$('#work').scrollIntoView({behavior:'smooth'})
 }

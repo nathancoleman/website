@@ -34,6 +34,8 @@ p{text-wrap:balance;margin:0;font-size:clamp(18px,1.55vw,23px);line-height:1.38;
 .row[aria-expanded=true] i{transform:rotate(45deg);color:var(--accent)}
 .detail{padding:26px 8% 34px 36%;border-bottom:1px solid var(--line)}
 .detail p{max-width:38em;font-size:18px;margin-bottom:15px}
+.detail-links{display:flex;flex-wrap:wrap;column-gap:24px;margin-block:-8px}
+.detail-links a{display:flex;align-items:center;min-height:44px}
 .detail a,dialog a{text-decoration:underline;text-underline-offset:4px}
 .post{grid-template-columns:1fr 24px}
 footer{padding:46px 0 70px}
