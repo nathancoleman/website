@@ -6,7 +6,7 @@
     <title>Projects | Nathan Coleman</title>
     <meta
       name="description"
-      content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, and encrypted blob storage."
+      content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, encrypted blob storage, and the distributed calculation engine."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nathancoleman.dev/projects.html" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Projects | Nathan Coleman" />
     <meta
       property="og:description"
-      content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, and encrypted blob storage."
+      content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, encrypted blob storage, and the distributed calculation engine."
     />
     <meta property="og:image" content="https://nathancoleman.dev/images/social/projects.png" />
     <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="https://nathancoleman.dev/images/social/projects.png" />
     <meta name="twitter:image:alt" content="Projects with the Station synthesizer" />
     <meta name="twitter:title" content="Projects | Nathan Coleman" />
-    <meta name="twitter:description" content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, and encrypted blob storage." />
+    <meta name="twitter:description" content="Explore the Land id API and MCP server, Music League, Mixtape Hero, Project Infragraph, Bring Your Own Key, encrypted blob storage, and the distributed calculation engine." />
     <link rel="icon" type="image/svg+xml" href="station.svg">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="station.css">
@@ -228,6 +228,7 @@
 
               <ul class="tag-list">
                 <li class="tag">PostgreSQL</li>
+                <li class="tag">Graphs</li>
                 <li class="tag">Spotify API</li>
                 <li class="tag">Apple Music API</li>
                 <li class="tag">Consumer social</li>
@@ -445,6 +446,47 @@
                 </a>
               </div>
             </div>
-          </div></details></div></main><footer><span class="mono">© Nathan Coleman</span><div class="social"><a href="https://github.com/nathancoleman">github</a><a href="https://www.linkedin.com/in/nathandcoleman/">linkedin</a><a href="mailto:nathan.coleman@hey.com">email</a></div></footer>
+          </div></details>
+          <details id="calculation-engine">
+            <summary class="row">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="10" height="10" rx="2"/>
+                <rect x="2" y="26" width="10" height="10" rx="2"/>
+                <rect x="28" y="15" width="10" height="10" rx="2"/>
+                <path d="M12 9h8v22h-8m8-11h8"/>
+              </svg>
+              <b>Distributed Calculation Engine</b>
+              <span>Spreadsheet formulas</span>
+              <small>Workiva &middot; 2017 &ndash; 2019</small>
+              <i>+</i>
+            </summary>
+            <div class="project">
+              <div class="project-aside">
+                <ul class="tag-list">
+                  <li class="tag">Graph traversal</li>
+                  <li class="tag">Google App Engine</li>
+                  <li class="tag">Google Compute Engine</li>
+                </ul>
+              </div>
+              <div class="project-body">
+                <p class="project-role">Lead engineer</p>
+                <p>
+                  Change one cell in a spreadsheet and dozens of formulas may need
+                  to recalculate. At Workiva, I led work on the distributed engine
+                  that followed those dependencies through a directed graph of
+                  formulas. It ran on Google App Engine and Google Compute Engine.
+                </p>
+                <ul class="project-points">
+                  <li>Eliminated recurring out-of-memory failures.</li>
+                  <li>Cut Google App Engine operating costs by 20% by compressing
+                    payloads, deduplicating in-flight jobs, and tuning graph traversal.</li>
+                </ul>
+                <div class="project-links">
+                  <a href="about.html#workiva-platform">My platform engineering role at Workiva</a>
+                </div>
+              </div>
+            </div>
+          </details>
+          </div></main><footer><span class="mono">© Nathan Coleman</span><div class="social"><a href="https://github.com/nathancoleman">github</a><a href="https://www.linkedin.com/in/nathandcoleman/">linkedin</a><a href="mailto:nathan.coleman@hey.com">email</a></div></footer>
 <dialog><button aria-label="Close" onclick="this.parentElement.close()">×</button><div></div></dialog>
 <script src="station.js"></script></body></html>
