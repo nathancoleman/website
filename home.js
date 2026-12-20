@@ -355,9 +355,19 @@ const mountain=[
  [11,1],[13,1],[14,1],[16,1],[18,1],[14,1],[18,1],[23,1],
  [22,1],[18,1],[22,1],[18,1],[11,4]
 ]
+// Short notes leave space between attacks in the overworld theme.
+const marioIntro=[
+ [16,.5,-10],[16,1],[16,1,-10],[12,.5],[16,1,-10],[19,2,-5],[7,2,-17]
+]
+const marioPhrase=[
+ [12,1.5,-12],[7,1.5,-5],[4,1.5,-12],[9,1,-7],[11,1,-5],[10,.5],[9,1,-7],
+ [7,2/3,-12],[16,2/3],[19,2/3],[21,1,-7],[17,.5],[19,1,-5],
+ [16,1,-12],[12,.5],[14,.5,-10],[11,1.5,-5]
+]
+const mario=[...marioIntro,...marioPhrase,...marioPhrase]
 const tunes={
  station:[0,7,12,16,14,7,4,7,5,9,12,16,14,12,9,7].map(i=>[i,1]),
- imagination,mountain,pokemon
+ imagination,mountain,pokemon,mario
 }
 const tune=$('#tune')
 const order=Array.from(tune.options)
@@ -370,8 +380,8 @@ for(let i=order.length-1;i>0;i--){
 tune.replaceChildren(...order)
 tune.selectedIndex=0
 let previousTune='station'
-const tempos={station:96,imagination:96,mountain:88,pokemon:132}
-const waveforms={station:0,imagination:0,mountain:0,pokemon:2}
+const tempos={station:96,imagination:96,mountain:88,pokemon:132,mario:100}
+const waveforms={station:0,imagination:0,mountain:0,pokemon:2,mario:2}
 tune.onchange=()=>{
  waveforms[previousTune]=values[0]
  values[0]=waveforms[tune.value]
@@ -408,9 +418,10 @@ function loop(){
   if(pass)hit(pitch-12,.09*pass,.85,true)
   hit(pitch,.27+pass*.11,length===1?.68:1.55)
  }
- else if(pattern===pokemon){
+ else if(pattern===pokemon||pattern===mario){
   if(chord!=null)hit(chord,.3,2.3,true)
-  hit(pitch,.21,ms/1000,false,true)
+  const gate=pattern===mario?Math.min(ms*.82,175):ms
+  if(pitch!==null)hit(pitch,.21,gate/1000,false,true)
  }
  else hit(pitch,.65,length===1?1.2:Math.min(3,ms*.0025))
  timer=setTimeout(loop,ms)
