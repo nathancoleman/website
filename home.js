@@ -226,15 +226,31 @@ async function loadTerrain(){
  $('#terrain').disabled=false
 }
 
+// The song moves the indicators without overwriting the player's settings.
+const knobs=[...document.querySelectorAll('.knob')]
+let speed=1, pitchOffset=0
+function renderKnobs(){
+ const [w,base,v]=values
+ const bpm=Math.round(base*speed)
+ // Leave space at the end of the dial for accelerated tempos above 160.
+ const tempoAngle=bpm<=160?(bpm-104)*2:112+(bpm-160)*.4
+ const angles=[-100+w*68+pitchOffset,tempoAngle,(v-50)*2.6]
+ const labels=[terrain?'Zoom':'Waveform','Tempo','Volume']
+ const readings=[terrain?[1,1.25,1.6,2][w]+'×':waves[w],bpm+' BPM',v+'%']
+ $('#tempo').textContent=readings[1]
+ knobs.forEach((k,i)=>{
+  k.style.setProperty('--a',angles[i]+'deg')
+  const title=labels[i]+' · '+readings[i]+' · click or drag'
+  if(k.title!==title){k.title=title;k.setAttribute('aria-label',title)}
+ })
+ return bpm
+}
 function display(){
-const [w,t,v]=values
+const [w,,v]=values
 if(terrain&&zoom!==w&&route.length){zoom=w;relief();paint()}
-$('#wave').textContent=terrain?'NC–01  '+[1,1.25,1.6,2][w]+'×':waves[w].toUpperCase();$('#tempo').textContent=t+' BPM'
+$('#wave').textContent=terrain?'NC–01  '+[1,1.25,1.6,2][w]+'×':waves[w].toUpperCase()
 if(master)master.gain.setTargetAtTime(v/400,ctx.currentTime,.01)
-document.querySelectorAll('.knob').forEach((k,i)=>{
-k.style.setProperty('--a',[-100+w*68,(t-104)*2,(v-50)*2.6][i]+'deg')
-k.title=[terrain?'Zoom':'Waveform','Tempo','Volume'][i]+' · '+[terrain?[1,1.25,1.6,2][w]+'×':waves[w],t+' BPM',v+'%'][i]+' · click or drag'
-k.setAttribute('aria-label',k.title)})
+renderKnobs()
 draw()
 }
 function draw(){
@@ -245,7 +261,7 @@ let y=[s,2/Math.PI*Math.asin(s),Math.sign(s),2*((a/Math.PI/2)%1)-1][values[0]]
 path+=(x?'L':'M')+x+' '+(45-y*36).toFixed(2)}
 $('#signal').setAttribute('d',path)}
 display()
-document.querySelectorAll('.knob').forEach((k,i)=>{
+knobs.forEach((k,i)=>{
 let y,start,moved
 const update=(val)=>{values[i]=Math.min([3,160,100][i],Math.max([0,48,0][i],val));display()}
 k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);y=e.clientY;start=values[i];moved=false}
@@ -388,6 +404,7 @@ tune.onchange=()=>{
  tempos[previousTune]=values[1]
  previousTune=tune.value
  values[1]=tempos[tune.value]
+ speed=1;pitchOffset=0
  display()
  step=0
  if(timer){clearTimeout(timer);loop()}
@@ -401,20 +418,21 @@ function loop(){
  const index=step%pattern.length
  const pass=Math.floor(step++/pattern.length)%4
  const [pitch,length,chord]=pattern[index]
- let bpm=pattern===mountain?Math.round(values[1]*(1+pass*.22)):values[1]
+ speed=pattern===mountain?1+pass*.22:1
  if(pattern===imagination){
   // Keep three passes at the opening tempo and ease up through the next four.
   const progress=Math.min(1,Math.max(0,(index-9)/12))
-  bpm=Math.round(values[1]*(1+progress*progress*(3-2*progress)/3))
-  $('#tempo').textContent=bpm+' BPM'
+  speed=1+progress*progress*(3-2*progress)/3
  }
+ // Follow the lead in its real octave, ignoring bass, chords and rests.
+ if(pitch!==null)pitchOffset=Math.max(-48,Math.min(48,(pitch-12)*4))
+ const bpm=renderKnobs()
  const ms=30000*length/bpm
  if(tune.value==='imagination'){
   if(chord)for(const tone of harmony[chord])hit(tone,.105,3.8,true)
   if(pitch!==null)hit(pitch,pitch===34?.22:.36,index<21?1.8+ms*.002:Math.min(4,1+ms*.002))
  }
  else if(pattern===mountain){
-  $('#tempo').textContent=bpm+' BPM'
   if(pass)hit(pitch-12,.09*pass,.85,true)
   hit(pitch,.27+pass*.11,length===1?.68:1.55)
  }
@@ -426,10 +444,10 @@ function loop(){
  else hit(pitch,.65,length===1?1.2:Math.min(3,ms*.0025))
  timer=setTimeout(loop,ms)
 }
-function toggle(){if(timer){clearTimeout(timer);cancelAnimationFrame(animation);timer=null}else loop()
+function toggle(){if(timer){clearTimeout(timer);cancelAnimationFrame(animation);timer=null;speed=1;pitchOffset=0;renderKnobs()}else loop()
 $('#play').setAttribute('aria-pressed',!!timer);$('#play').setAttribute('aria-label',timer?'Pause loop':'Play loop')}
 $('#play').onclick=toggle
-$('#stop').onclick=()=>{if(timer)toggle();position=progress=step=phase=current=0;if(terrain&&route.length){relief();paint()}$('#tempo').textContent=values[1]+' BPM';$('#note').textContent='C4';draw();if(ctx){ctx.close();ctx=master=null}}
+$('#stop').onclick=()=>{if(timer)toggle();position=progress=step=phase=current=0;if(terrain&&route.length){relief();paint()}$('#note').textContent='C4';draw();if(ctx){ctx.close();ctx=master=null}}
 onkeydown=e=>{if(e.target.tagName==="SELECT"||dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
 let i=letters.indexOf(e.key.toLowerCase());if(i>=0)hit(i)}
 document.onvisibilitychange=()=>{if(document.hidden&&timer)toggle()}

@@ -60,3 +60,9 @@ h1{font-size:15vw;margin-bottom:22px}
 #scaleBar{position:absolute;bottom:5%;left:4%;height:1.2cqw;border:solid white;border-width:0 1px 2px;display:flex;justify-content:center;align-items:end;padding-bottom:.45cqw;white-space:nowrap;text-shadow:0 1px 3px black}
 #position{margin-top:14px}
 @media(max-width:680px){.instrument:not(.terrain) .display{height:25cqw}#tune{height:9cqw;font-size:3.1cqw}}
+
+@media (prefers-reduced-motion:no-preference){
+ .knob::before{transition:transform 105ms ease-out}
+ .dial:nth-child(2) .knob::before{transition-duration:220ms}
+ .knob:active::before{transition:none}
+}
