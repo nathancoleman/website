@@ -105,7 +105,7 @@ function build(path){
  })
  for(let n of sequence)n.duration=n.distance*16/sum
  position=step=progress=0
- current=sequence[0].pitch;$('#note').textContent=notes[current]
+ current=sequence[0].pitch;$('#note').textContent=pitchName(current)
  zoom=values[0]=0
  $('#km').textContent=(total*meters()/1000).toFixed(1)+' km'
  relief();display();paint()
@@ -209,8 +209,8 @@ function mode(on){
   if(!route.length)preset()
   else {relief();paint()}
  }
- current=on?sequence[0].pitch:0
- $('#note').textContent=notes[current]
+ current=on?sequence[0].pitch:tunes[tune.value][0][0]
+ $('#note').textContent=pitchName(current)
  display()
  if(running)toggle()
 }
@@ -253,17 +253,21 @@ k.onpointermove=e=>{if(k.hasPointerCapture(e.pointerId)&&Math.abs(y-e.clientY)>3
 k.onclick=e=>{if(!moved||!e.detail)update(values[i]>=[3,160,100][i]?[0,48,0][i]:values[i]+[1,8,10][i])}
 k.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();update(values[i]+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*[1,2,5][i])}}
 })
-function hit(i,amp=.65){
+function pitchName(i){return notes[(i%12+12)%12].slice(0,-1)+(4+Math.floor(i/12))}
+function hit(i,amp=.65,decay=1.2,backing=false,gated=false){
 if(!ctx){
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);display()}
 ctx.resume()
 let osc=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime
-osc.type=terrain?"sine":waves[values[0]];osc.frequency.value=261.626*2**(i/12)
-g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(amp,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+1.2)
-osc.connect(g).connect(master);osc.start();osc.stop(now+1.22)
-current=i;$('#note').textContent=notes[i];phase+=.72;draw()
-keys[i].classList.add('down');clearTimeout(keys[i].release);keys[i].release=setTimeout(()=>keys[i].classList.remove('down'),185)}
+osc.type=backing||terrain?"sine":waves[values[0]];osc.frequency.value=261.626*2**(i/12)
+g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(amp,now+.012)
+if(gated)g.gain.linearRampToValueAtTime(amp*.65,now+decay*.82)
+g.gain.exponentialRampToValueAtTime(.0001,now+decay)
+osc.connect(g).connect(master);osc.start();osc.stop(now+decay+.02)
+if(backing)return
+current=i>=0&&i<keys.length?i:(i%12+12)%12;$('#note').textContent=pitchName(i);phase+=.72;draw()
+const key=keys[current];key.classList.add('down');clearTimeout(key.release);key.release=setTimeout(()=>key.classList.remove('down'),185)}
 notes.forEach((n,i)=>{
 let k=document.createElement('button'),black=n.includes('♯')
 k.className='key'+(black?' black':'')
@@ -273,12 +277,149 @@ k.title=n+' ('+letters[i]+')';k.setAttribute('aria-label',k.title)
 k.onpointerdown=e=>{if(e.pointerType!=='touch')hit(i)}
 k.onclick=e=>{if(!e.detail||e.pointerType==='touch'||(!e.pointerType&&'ontouchstart' in window))hit(i)}
 keys.push(k);$('.keys').append(k)})
-function loop(){if(terrain){advance();return}hit([0,7,12,16,14,7,4,7,5,9,12,16,14,12,9,7][step++%16]);timer=setTimeout(loop,30000/values[1])}
+// Durations are eighth notes. A null pitch leaves room for the harmony to ring.
+const chimes=[[34,2],[21,2],[22,4]]
+const pickup=[[10,2],[13,2]]
+const opening=[
+ [20,4,'Ebm'],...pickup,[20,4,'Ab'],...pickup
+]
+const phrase=[[24,3,'Db'],[25,1],[24,1],[25,1],[24,1],[25,1]]
+const answer=[[17,4,'Ebm'],[18,2],[20,2],[17,4,'Ab'],[15,2],[13,2]]
+const verse=[
+ ...opening,...phrase,[24,2,'Db'],[20,2],...pickup,...answer,
+ [12,1,'Db'],[13,1],[12,1],[13,1],[12,2],[10,2],[null,4],...pickup
+]
+const variation=[
+ ...opening,[null,2,'Db'],[24,1],[25,1],[24,1],[25,1],[24,1,'Edim'],[25,1],
+ [24,2,'Fm'],[20,2],[10,2,'Bbm'],[13,2],
+ [17,4,'Ebm'],[18,2],[20,2],[17,2,'Ab'],[null,2],[15,3],[13,1],
+ [12,2,'F'],[24,2],[null,4]
+]
+const bridge=[
+ [25,1,'Gb'],[27,1],[25,1],[27,1],[25,4],
+ [24,1,'Fm'],[20,1],[17,4],[null,2],
+ [17,1,'Ebm'],[18,1],[17,1],[18,1],[17,2],[13,2],
+ [17,2,'Db'],[20,4],[null,2],
+ [24,1,'Ghalf'],[25,1],[24,1],[25,1],[24,2,'C'],[12,2],
+ [22,2,'Fm'],[24,2],[null,4],
+ [22,1,'Bbsus'],[24,1],[22,1,'Bb'],[24,1],[22,2,'Eb'],[null,2]
+]
+const climb=[[10,4/3,'Ab'],[12,4/3],[13,4/3],[14,2],[15,2]]
+const lastVerse=[
+ [20,2,'Ebm'],[10,4],[13,2],[20,4,'Ab'],...pickup,...phrase,
+ [24,2,'Fm'],[20,2],...pickup,...answer,
+ [12,2,'Db'],[24,2],[9,2,'E'],[12,2,'Ab'],[13,4,'Db'],[null,4,'Ab']
+]
+const ending=[
+ ...opening,...phrase,[24,2,'Db'],[20,2],...pickup,...answer,
+ [12,4,'F'],[24,4],[9,4,'E'],[12,4,'Ab'],[13,8,'Db']
+]
+const repeatChimes=count=>Array.from({length:count},()=>chimes).flat()
+const imagination=[
+ ...repeatChimes(7),[null,4],...pickup,
+ ...verse,...variation,...bridge,...climb,[null,4],...pickup,...lastVerse,
+ ...repeatChimes(4),[null,4],...pickup,...verse,...variation,...bridge,...climb,[null,8],
+ ...ending
+]
+// Quiet, open voicings under the lead, in semitones relative to middle C.
+const harmony={
+ Ebm:[-21,-2,1,5],Ab:[-16,0,6,10],Db:[-23,-4,0,5],Edim:[-20,-2,1,7],
+ Fm:[-19,-4,0,3],Bbm:[-14,-4,1,5],F:[-19,-3,0,4],Gb:[-18,-2,1,5],
+ Ghalf:[-17,-2,1,5],C:[-24,-2,4,7],Bbsus:[-14,-4,3,5],Bb:[-14,-4,2,5],
+ Eb:[-21,1,5,7],E:[-16,-1,2,4]
+}
+// Red and Blue title screen. Play the opening flourish once, then loop the theme.
+const fanfare=[
+ [7,.5,-8],[11,.5],[14,.5],[18,.5],[19,2,-5],[19,3],[19,.5],[19,.5],
+ [19,2,-5],[19,2],[19,2,-10],[17,2/3],[17,2/3],[17,2/3],[17,2/3],[17,2/3],[18,2/3]
+]
+const titleCall=[[7,3,-5],[11,1],[14,4,2]]
+const titleAnswer=[[17,3,-7],[16,.5],[15,.5],[14,4,0]]
+const pokemon=[
+ ...fanfare,
+ ...titleCall,[9,2,-7],[5,2],...titleAnswer,[9,4,-10],[11,8,-5],
+ ...titleCall,[9,3,-7],[5,1],[12,4/3,0],[11,4/3],[12,4/3],[14,4,-10],
+ [2,3,-10],[2,.5],[6,.5],[7,8,-5],
+ ...titleCall,[9,1,-7],[5,3],...titleAnswer,[12,1,0],[9,3],[11,3,-5],[7,1],[5,4,-7],
+ ...titleCall,[7,4/3,-7],[5,5/3],[9,1],[17,4/3,0],[16,4/3],[17,4/3],
+ [19,3,-5],[22,1],[19,4],[19,4,-5],[21,4,-3],[22,3,-2],[17,1],[17,4,-7],[14,4,-10]
+]
+// Grieg's opening theme. Build for four passes before returning to pianissimo.
+const mountain=[
+ [11,1],[13,1],[14,1],[16,1],[18,1],[14,1],[18,2],
+ [17,1],[13,1],[17,2],[16,1],[12,1],[16,2],
+ [11,1],[13,1],[14,1],[16,1],[18,1],[14,1],[18,1],[23,1],
+ [21,1],[18,1],[14,1],[18,1],[21,4],
+ [11,1],[13,1],[14,1],[16,1],[18,1],[14,1],[18,2],
+ [17,1],[13,1],[17,2],[16,1],[12,1],[16,2],
+ [11,1],[13,1],[14,1],[16,1],[18,1],[14,1],[18,1],[23,1],
+ [22,1],[18,1],[22,1],[18,1],[11,4]
+]
+const tunes={
+ station:[0,7,12,16,14,7,4,7,5,9,12,16,14,12,9,7].map(i=>[i,1]),
+ imagination,mountain,pokemon
+}
+const tune=$('#tune')
+const order=Array.from(tune.options)
+for(let i=order.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1))
+ const swap=order[i]
+ order[i]=order[j]
+ order[j]=swap
+}
+tune.replaceChildren(...order)
+tune.selectedIndex=0
+let previousTune='station'
+const tempos={station:96,imagination:96,mountain:88,pokemon:132}
+const waveforms={station:0,imagination:0,mountain:0,pokemon:2}
+tune.onchange=()=>{
+ waveforms[previousTune]=values[0]
+ values[0]=waveforms[tune.value]
+ tempos[previousTune]=values[1]
+ previousTune=tune.value
+ values[1]=tempos[tune.value]
+ display()
+ step=0
+ if(timer){clearTimeout(timer);loop()}
+ else {current=tunes[tune.value][0][0];$('#note').textContent=pitchName(current);draw()}
+}
+tune.onchange()
+function loop(){
+ if(terrain){advance();return}
+ const pattern=tunes[tune.value]
+ if(pattern===pokemon&&step===pattern.length)step=fanfare.length
+ const index=step%pattern.length
+ const pass=Math.floor(step++/pattern.length)%4
+ const [pitch,length,chord]=pattern[index]
+ let bpm=pattern===mountain?Math.round(values[1]*(1+pass*.22)):values[1]
+ if(pattern===imagination){
+  // Keep three passes at the opening tempo and ease up through the next four.
+  const progress=Math.min(1,Math.max(0,(index-9)/12))
+  bpm=Math.round(values[1]*(1+progress*progress*(3-2*progress)/3))
+  $('#tempo').textContent=bpm+' BPM'
+ }
+ const ms=30000*length/bpm
+ if(tune.value==='imagination'){
+  if(chord)for(const tone of harmony[chord])hit(tone,.105,3.8,true)
+  if(pitch!==null)hit(pitch,pitch===34?.22:.36,index<21?1.8+ms*.002:Math.min(4,1+ms*.002))
+ }
+ else if(pattern===mountain){
+  $('#tempo').textContent=bpm+' BPM'
+  if(pass)hit(pitch-12,.09*pass,.85,true)
+  hit(pitch,.27+pass*.11,length===1?.68:1.55)
+ }
+ else if(pattern===pokemon){
+  if(chord!=null)hit(chord,.3,2.3,true)
+  hit(pitch,.21,ms/1000,false,true)
+ }
+ else hit(pitch,.65,length===1?1.2:Math.min(3,ms*.0025))
+ timer=setTimeout(loop,ms)
+}
 function toggle(){if(timer){clearTimeout(timer);cancelAnimationFrame(animation);timer=null}else loop()
 $('#play').setAttribute('aria-pressed',!!timer);$('#play').setAttribute('aria-label',timer?'Pause loop':'Play loop')}
 $('#play').onclick=toggle
-$('#stop').onclick=()=>{if(timer)toggle();position=progress=step=phase=current=0;if(terrain&&route.length){relief();paint()}$('#note').textContent='C4';draw();if(ctx){ctx.close();ctx=master=null}}
-onkeydown=e=>{if(dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+$('#stop').onclick=()=>{if(timer)toggle();position=progress=step=phase=current=0;if(terrain&&route.length){relief();paint()}$('#tempo').textContent=values[1]+' BPM';$('#note').textContent='C4';draw();if(ctx){ctx.close();ctx=master=null}}
+onkeydown=e=>{if(e.target.tagName==="SELECT"||dialog.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
 let i=letters.indexOf(e.key.toLowerCase());if(i>=0)hit(i)}
 document.onvisibilitychange=()=>{if(document.hidden&&timer)toggle()}
 

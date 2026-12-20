@@ -55,7 +55,7 @@
 <script src="theme.js"></script>
 <link rel="stylesheet" href="station.css?v=land-id">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="terrain.css">
+<link rel="stylesheet" href="terrain.css?v=tunes">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -82,6 +82,12 @@
 <div class="map-key" aria-hidden="true"><span id="scaleBar"></span><svg viewBox="0 0 24 44"><text x="12" y="13" text-anchor="middle" fill="white" font-size="15">N</text><path d="M12 17L2 42l10-6 10 6z" fill="white"/><path d="M12 21v14l7 4z" fill="#222"/></svg></div>
 <svg id="scope" viewBox="0 0 280 90"><path id="signal"/></svg>
 </div>
+<label class="tune"><select id="tune" aria-label="Synth sequence">
+<option value="station">Station 01</option>
+<option value="imagination">Pure Imagination</option>
+<option value="mountain" title="In the Hall of the Mountain King by Edvard Grieg">Mountain King</option>
+<option value="pokemon" title="Pokémon Red and Blue">Pokémon · Title Screen</option>
+</select></label>
 <div class="readout" id="lowerLine"><span id="alt"></span><canvas width="440" height="60" id="profile"></canvas><span id="km"></span></div>
 </div>
 <div class="controls">
@@ -268,4 +274,4 @@
 <footer><span class="mono">© Nathan Coleman</span><div class="social"><a href="https://github.com/nathancoleman">github</a><a href="https://www.linkedin.com/in/nathandcoleman/">linkedin</a><a href="mailto:nathan.coleman@hey.com">email</a></div></footer>
 <dialog><button aria-label="Close" onclick="this.parentElement.close()">×</button><div></div></dialog>
 <script src="station.js?v=terrain"></script>
-<script src="home.js?v=music-league"></script></body></html>
+<script src="home.js?v=pokemon"></script></body></html>
